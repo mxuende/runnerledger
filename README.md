@@ -12,6 +12,10 @@ RunnerLedger is a small, dependency-light CLI for maintainers. It audits the `.y
 
 No SaaS account. No telemetry. No workflow writes. No tokens required for static analysis.
 
+![RunnerLedger HTML dashboard for the synthetic demo repository: 56/100, grade D, 20 findings](assets/dashboard.png)
+
+*Screenshot of the generated HTML report for the synthetic `examples/demo-repo` fixture (static mode): 2 intentionally flawed workflows, 20 findings, 56/100 grade D. This is demo data, not a real customer or a savings claim. A live copy is hosted at [mxuende.github.io/runnerledger](https://mxuende.github.io/runnerledger/).*
+
 ## Why another Actions linter?
 
 Most workflow linters stop at YAML hygiene. RunnerLedger connects workflow configuration to the runner minutes it can waste and the estimated list-price cost of recent runs:
@@ -251,7 +255,7 @@ Top-level keys: `schema_version`, `tool`, `generated_at`, `repository`, `config`
 
 ## Project status
 
-`v0.1.0` is an early alpha for a new project with no adoption metrics to report. The included CI workflow is configured to run the unit tests on Python 3.11–3.13 and self-scan this repository (`runnerledger scan . --no-color --quiet`); local verification is recorded in [docs/verification.md](docs/verification.md). These are self-checks, not evidence of adoption.
+`v0.1.0` is an early alpha for a new project with no adoption metrics to report. The repository is public at [github.com/mxuende/runnerledger](https://github.com/mxuende/runnerledger); the CI workflow runs the unit tests on Python 3.11–3.13 and self-scans this repository. The first public CI run is green at [actions/runs/50777392011](https://github.com/mxuende/runnerledger/actions/runs/50777392011), and the generated synthetic demo is hosted at [mxuende.github.io/runnerledger](https://mxuende.github.io/runnerledger/). Local verification is recorded in [docs/verification.md](docs/verification.md). These are self-checks, not evidence of adoption.
 
 ### Status and limitations
 

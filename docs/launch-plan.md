@@ -1,6 +1,6 @@
 # Launch and growth plan
 
-> **Status date:** 2026-12-21. RunnerLedger is **local-only and not yet publicly released**. This is a plan, not a record of adoption. All URLs written as `[REPO_URL]`, `[DEMO_URL]`, `[RELEASE_URL]`, `[CI_URL]`, `[PYPI_URL]` and similar tokens are placeholders to replace only after the real public link exists.
+> **Status date:** 2026-12-21. RunnerLedger `v0.1.0` alpha is **publicly available** at https://github.com/mxuende/runnerledger. The first public CI run is green (https://github.com/mxuende/runnerledger/actions/runs/50777392011), the synthetic demo is hosted at https://mxuende.github.io/runnerledger/, and the release is at https://github.com/mxuende/runnerledger/releases/tag/v0.1.0. The package is **not published to PyPI**; install from source. No external adoption, stars, downloads, contributors or feedback are verified yet. Everything below is a plan or a dated self-check, not a record of adoption.
 
 ## 1. Objective and guardrails
 
@@ -15,16 +15,16 @@
 - Follow each community's rules and disclose that you are the author. If a community disallows self-promotion, do not post there.
 - Measure real feedback and maintenance; do not optimize for vanity numbers.
 
-### Current honest baseline (local checkpoint, 2026-12-21)
+### Current honest baseline (public alpha, 2026-12-21)
 
 | Item | Actual status |
 | --- | --- |
-| Public repository / release / PyPI / hosted demo | None verified yet; local workspace only |
+| Public repository / release / PyPI / hosted demo | Public repository live; `v0.1.0` tag/release created; GitHub Pages synthetic demo live; PyPI not published |
 | Public users, stars, downloads, contributors, testimonials | None verified; do not claim any |
 | Local tests | 115 tests passed on Python 3.14.8 with bundled PyYAML 6.0.5 (includes dedicated CLI, analyze and renderer tests) |
 | Self-scan | 3 workflows, 0 findings, 100/A "Healthy" (static only) |
 | Synthetic demo | 2 intentionally flawed workflows, 20 findings (1 critical, 10 medium, 9 low), 56/D "At risk" (static only) |
-| Public CI on Python 3.11–3.13 | Workflow defined locally; no public CI run yet |
+| Public CI on Python 3.11–3.13 | Green on run `50777392011`: test jobs for 3.11, 3.12 and 3.13 plus demo-report |
 | Runtime live API smoke test | Read-only public-repo smoke tests recorded in [`docs/verification.md`](verification.md): `actions/toolkit` 20 runs/24 jobs complete; `cli/cli` partial on one job-fetch network error |
 
 ## 2. Pre-launch gate (T−7 to T−0)
@@ -33,27 +33,27 @@ Do not announce until every required item is checked. Mark a box only with a liv
 
 ### 2.1 Product and release
 
-- [ ] Verify the package builds and installs from a clean environment; test the documented source-install and console-script paths.
-- [ ] Run `runnerledger scan . --no-color` and `runnerledger scan examples/demo-repo --no-color` from the release candidate; record actual output and version.
+- [x] Verify the package builds and installs from a clean environment; test the documented source-install and console-script paths. Local wheel build and clean-venv install recorded in [`docs/verification.md`](verification.md).
+- [x] Run `runnerledger scan . --no-color` and `runnerledger scan examples/demo-repo --no-color` from the release candidate; record actual output and version (3 workflows / 0 findings / 100 A; demo 2 workflows / 20 findings / 56 D).
 - [x] Live, read-only `--runtime` smoke tests were run against public repositories and recorded in [`docs/verification.md`](verification.md); repeat on the release candidate and confirm no token appears in reports or cache. Use a read-only token and do not publish private workflow details.
-- [ ] Decide the PyPI path before launch: either publish `v0.1.0` and verify `[PYPI_URL]`, or remove/replace the PyPI badge and PyPI-only instructions until the package exists. README and `pyproject.toml` links must resolve.
-- [ ] Tag and publish `v0.1.0` with release notes grounded in [`CHANGELOG.md`](../CHANGELOG.md). Record `[RELEASE_URL]`.
+- [x] Decide the PyPI path before launch: **not published to PyPI**; README has no PyPI badge and documents source install only. `pyproject.toml` remains the package metadata.
+- [x] Tag and publish `v0.1.0` with release notes grounded in [`CHANGELOG.md`](../CHANGELOG.md). Record `https://github.com/mxuende/runnerledger/releases/tag/v0.1.0`.
 - [x] CLI tests are present locally (`tests/test_cli.py`, 13 tests) alongside analyze, config, GitHub client, renderer, rule, runtime, scoring and workflow tests; keep the claim scoped to the 115 local tests rather than claiming exhaustive coverage.
 
 ### 2.2 Verification and repository hygiene
 
-- [ ] Public repository is visible, default branch is clean, and CI is green for Python 3.11, 3.12 and 3.13. Record `[CI_URL]`.
-- [ ] README badges, links, install commands, GitHub Action example and hosted demo URL all resolve; no `[PLACEHOLDER]` remains in user-facing docs.
-- [ ] GitHub description, homepage, topics and social preview are set; public maintainer profile is visible.
+- [x] Public repository is visible, default branch is clean, and CI is green for Python 3.11, 3.12 and 3.13. Record `https://github.com/mxuende/runnerledger/actions/runs/50777392011`.
+- [x] README badges, links, install commands, GitHub Action example and hosted demo URL resolve; no link placeholder remains in user-facing docs.
+- [x] GitHub description, homepage and topics are set; public maintainer profile is visible. Social preview image is not uploaded yet.
 - [ ] Issues, Discussions, private vulnerability reporting and the contact method in [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) work.
 - [ ] Add only genuine `good first issue` tasks, if any; do not manufacture busywork to look active.
-- [ ] Publish the synthetic demo report to GitHub Pages from the generated `docs/index.html`; label it clearly as a synthetic fixture. Verify `[DEMO_URL]`.
-- [ ] Produce real screenshots from actual terminal/HTML output (see [`docs/launch-kit.md`](launch-kit.md)); redact local paths and any private data.
+- [x] Publish the synthetic demo report to GitHub Pages from the generated `docs/index.html`; label it clearly as a synthetic fixture. Verify `https://mxuende.github.io/runnerledger/`.
+- [x] Produce a real screenshot from actual HTML output: `assets/dashboard.png` captured from the generated `docs/index.html` and labeled synthetic (see [`docs/launch-kit.md`](launch-kit.md)). A terminal screenshot remains optional.
 - [ ] Check for accidental secrets, private repo names, personal paths or unverified claims in docs, reports and assets.
 
 ### 2.3 Content and community preparation
 
-- [ ] Choose the launch day and replace every placeholder in the channel drafts.
+- [ ] Choose the launch day and confirm every link in the channel drafts resolves.
 - [ ] Read the current rules/guidelines for Hacker News, each subreddit, V2EX, dev.to and any other community before posting; record whether self-promotion is allowed.
 - [ ] Test the 60–90 second demo script end to end and time it.
 - [ ] Prepare short answers to likely questions: Why not actionlint/zizmor/CodeQL? Are runtime numbers exact? What about false positives? Why another Actions tool? What is not supported? Is it production-ready? (Answers: complements existing tools; estimates not a bill; rules are conservative and need feedback; early alpha.)
@@ -81,7 +81,7 @@ Space posts out. Do not paste the same announcement into every channel on the sa
 | Timing | Channel | Audience / angle | Notes |
 | --- | --- | --- | --- |
 | Day 0 | GitHub Release + repo | Existing visitors and the canonical record | Publish `v0.1.0` notes, quick start, limitations and feedback link. Pin a short Discussions post if enabled. |
-| Day 2 | Show HN | Developers and OSS maintainers | Maker post; plain, specific, no hype. Link `[REPO_URL]` and `[DEMO_URL]`; answer technical questions in thread. |
+| Day 2 | Show HN | Developers and OSS maintainers | Maker post; plain, specific, no hype. Link `https://github.com/mxuende/runnerledger` and `https://mxuende.github.io/runnerledger/`; answer technical questions in thread. |
 | Day 4 | V2EX | Chinese developers | Chinese summary under a suitable node such as 分享创造; disclose author; ask for rule/threshold feedback. |
 | Day 7 | Reddit r/devops | DevOps practitioners | Only if current subreddit rules permit; value-first text post, disclose author. |
 | Day 10 | dev.to | Developers searching for Actions cost/CI hygiene | Tutorial with reproducible commands on the synthetic demo; no invented savings. |
@@ -98,7 +98,7 @@ Space posts out. Do not paste the same announcement into every channel on the sa
 >
 > It includes 12 conservative static rules, optional read-only runtime estimates and 6 runtime findings, a transparent 0–100 score, terminal/Markdown/JSON/HTML reports, a TOML config and a composite GitHub Action. Static analysis needs no token and makes no network requests. Runtime mode uses GET-only requests. No telemetry, no SaaS account, one runtime dependency.
 >
-> Start with the [quick start]([REPO_URL]#quick-start) or inspect the [synthetic demo]([DEMO_URL]). This is early software: runtime numbers are estimates, static rules are intentionally conservative, and SARIF/GitHub App/auto-fix are not included yet.
+> Start with the [quick start](https://github.com/mxuende/runnerledger#quick-start) or inspect the [synthetic demo](https://mxuende.github.io/runnerledger/). This is early software: runtime numbers are estimates, static rules are intentionally conservative, and SARIF/GitHub App/auto-fix are not included yet.
 >
 > I am looking for real maintainer feedback: which findings are noisy, which workflow patterns are missed, and whether the score/thresholds make sense. Please open an issue with a minimal workflow if you can.
 
@@ -114,7 +114,7 @@ Space posts out. Do not paste the same announcement into every channel on the sa
 >
 > It is v0.1.0 alpha. Static mode needs no token and makes no network calls; runtime mode is optional and estimates costs from standard rates, so it is not a billing statement. The public demo is a synthetic intentionally flawed fixture, not a real customer or a savings claim.
 >
-> I would especially value feedback on false positives, rule thresholds and whether the static/runtime split is useful. Code is at [REPO_URL]; demo at [DEMO_URL]. I am the author and will answer questions here.
+> I would especially value feedback on false positives, rule thresholds and whether the static/runtime split is useful. Code is at https://github.com/mxuende/runnerledger; demo at https://mxuende.github.io/runnerledger/. I am the author and will answer questions here.
 
 ### 4.3 Reddit r/devops draft
 
@@ -128,7 +128,7 @@ Space posts out. Do not paste the same announcement into every channel on the sa
 >
 > It is early alpha (v0.1.0). Static mode has no token/network; runtime mode is GET-only and estimates using standard rates, not an actual bill. No telemetry, no SaaS, one runtime dependency. The demo is a synthetic fixture, not a real customer.
 >
-> Feedback welcome on noisy/missed rules, runtime estimation assumptions and what would make this useful in a real maintainer workflow. Repo: [REPO_URL], synthetic demo: [DEMO_URL]. Please follow subreddit rules; I will answer questions here.
+> Feedback welcome on noisy/missed rules, runtime estimation assumptions and what would make this useful in a real maintainer workflow. Repo: https://github.com/mxuende/runnerledger, synthetic demo: https://mxuende.github.io/runnerledger/. Please follow subreddit rules; I will answer questions here.
 
 *Before posting: check the subreddit's current self-promotion rules and whether prior participation or mod approval is required. If not allowed, skip it.*
 
@@ -142,7 +142,7 @@ Space posts out. Do not paste the same announcement into every channel on the sa
 >
 > It is deliberately small: no telemetry, no SaaS account, no workflow writes, one runtime dependency. It is not production-ready and runtime figures are estimates, not a bill. The demo is synthetic.
 >
-> If you maintain workflows, I would appreciate feedback on false positives and missing checks: [REPO_URL]. Synthetic demo: [DEMO_URL]. Author here; happy to answer questions.
+> If you maintain workflows, I would appreciate feedback on false positives and missing checks: https://github.com/mxuende/runnerledger. Synthetic demo: https://mxuende.github.io/runnerledger/. Author here; happy to answer questions.
 
 ### 4.5 V2EX draft (Chinese)
 
@@ -156,7 +156,7 @@ Space posts out. Do not paste the same announcement into every channel on the sa
 >
 > 设计上尽量克制：静态模式不联网、不需要 token；运行模式只发 GET 请求，不写仓库；无遥测、无 SaaS 账号，运行时只依赖 PyYAML。它不替代 actionlint、CodeQL 或 zizmor，也不是账单系统，运行费用只是按标准费率和 API 数据估算。
 >
-> 当前是 `v0.1.0` alpha，刚公开发布，还没有真实用户数据或案例；仓库里的 demo 是故意构造的合成示例（56/D、20 条发现），不是客户案例。想请大家帮忙看看：规则阈值是否合理、哪些误报最烦、还缺哪些维护者真正需要的检查。仓库：[REPO_URL]，合成 demo：[DEMO_URL]。我会在帖子里回复技术问题。
+> 当前是 `v0.1.0` alpha，刚公开发布，还没有真实用户数据或案例；仓库里的 demo 是故意构造的合成示例（56/D、20 条发现），不是客户案例。想请大家帮忙看看：规则阈值是否合理、哪些误报最烦、还缺哪些维护者真正需要的检查。仓库：https://github.com/mxuende/runnerledger，合成 demo：https://mxuende.github.io/runnerledger/。我会在帖子里回复技术问题。
 
 ### 4.6 dev.to article draft
 
@@ -171,7 +171,7 @@ Space posts out. Do not paste the same announcement into every channel on the sa
 4. Explain static vs runtime mode: static is YAML only; runtime is optional GET-only estimates using standard rates and per-job rounding; not a billing statement.
 5. Show how to generate HTML and how to run on a real repo the reader owns.
 6. State limitations plainly: alpha, conservative rules, no expression/remote reusable workflow resolution, no SARIF/App/auto-fix.
-7. Ask for feedback with a minimal workflow reproduction; link `[REPO_URL]` and `[DEMO_URL]`. Do not include fabricated before/after savings; only publish measured results from a repo you control after actually measuring them.
+7. Ask for feedback with a minimal workflow reproduction; link `https://github.com/mxuende/runnerledger` and `https://mxuende.github.io/runnerledger/`. Do not include fabricated before/after savings; only publish measured results from a repo you control after actually measuring them.
 
 ### 4.7 Optional GitHub Discussions welcome post
 
@@ -185,8 +185,8 @@ Dates are relative to launch day (Day 0 = public `v0.1.0` release). Keep the cad
 
 | Days | Focus | Actions | Evidence to record |
 | --- | --- | --- | --- |
-| −7 to −1 | Readiness | Complete pre-launch gate, replace placeholders, test demo script, check community rules. | Public repo, green CI, release candidate, verified links. |
-| 0 | Launch on GitHub | Publish release and pinned Discussions post; verify links and install in a clean environment. | `[RELEASE_URL]`, `[CI_URL]`, `[DEMO_URL]`. |
+| −7 to −1 | Readiness | Complete pre-launch gate, verify links, test demo script, check community rules. | Public repo, green CI, release candidate, verified links. |
+| 0 | Launch on GitHub | Publish release and pinned Discussions post; verify links and install in a clean environment. | `https://github.com/mxuende/runnerledger/releases/tag/v0.1.0`, `https://github.com/mxuende/runnerledger/actions/runs/50777392011`, `https://mxuende.github.io/runnerledger/`. |
 | 1–2 | Monitor and Show HN | Reply to every substantive comment; fix broken links/docs immediately; post Show HN on Day 2 if ready. | HN thread URL, issues opened, fixes made. |
 | 3–4 | Triage and V2EX | Label and reproduce reports; post Chinese summary on V2EX on Day 4 if allowed; do not argue with criticism. | Issue links, reproduction status, V2EX thread. |
 | 5–7 | FAQ and Reddit | Turn repeated questions into docs/FAQ; post r/devops on Day 7 only if rules allow and you can respond. | FAQ diff, thread URL, real feedback count. |
@@ -204,8 +204,8 @@ Targets below are **planned goals for the first 30 days after public launch**, n
 
 | Metric | Baseline (2026-12-21) | 30-day target (plan) | How measured |
 | --- | ---: | ---: | --- |
-| Public release | 0 | 1 (`v0.1.0`) | Release page `[RELEASE_URL]` |
-| CI green on Python 3.11–3.13 | 0 public runs | All matrix jobs green | `[CI_URL]` |
+| Public release | 0 | 1 (`v0.1.0`) | Release page `https://github.com/mxuende/runnerledger/releases/tag/v0.1.0` |
+| CI green on Python 3.11–3.13 | 0 public runs | All matrix jobs green | `https://github.com/mxuende/runnerledger/actions/runs/50777392011` |
 | Substantive feedback items | 0 | 10 | Issues, Discussions, meaningful comments (deduplicate, exclude spam) |
 | External bug reports with reproduction | 0 | 3 | Issues with minimal workflow/command/output |
 | External contributor PR merged | 0 | 1 (stretch) | Merged PR by an external contributor; never ghost-written |

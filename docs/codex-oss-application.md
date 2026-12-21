@@ -2,20 +2,21 @@
 
 > **Internal working document, not an official application form or a promise of selection.** Program details can change. Re-check the [official Codex for Open Source page](https://openai.com/form/codex-for-oss/) and the program terms linked from it immediately before submitting.
 >
-> **Status date:** 2026-12-21. RunnerLedger is currently **local-only and has not been publicly released**. This pack describes verified local evidence, drafts answers in advance, and leaves publication URLs as explicit placeholders. Do not submit until the repository is public and every claim below is true at submission time.
+> **Status date:** 2026-12-21. RunnerLedger `v0.1.0` alpha is **publicly released** at https://github.com/mxuende/runnerledger with a green CI run (https://github.com/mxuende/runnerledger/actions/runs/50777392011), a `v0.1.0` tag/release and a hosted synthetic demo (https://mxuende.github.io/runnerledger/). It is **not published to PyPI** and has **no verified external users or feedback yet**. This pack drafts answers in advance; re-check every claim and the official program page immediately before submitting. Nothing here has been submitted.
 
 ## 1. Goal and honest position
 
 The goal is to submit a credible application for **OpenAI Codex for Open Source**, whose published benefit for selected maintainers is **6 months of ChatGPT Pro, which includes Codex** (plus, as described on the official page, conditional access to Codex Security and API credits). Selection is discretionary and is not guaranteed.
 
-RunnerLedger is a new, small, maintainer-focused developer tool. It is **not yet a widely used or critical open-source project**, and there are no verified external users, stars, downloads, testimonials or production deployments to cite. The right strategy is to earn real usage and maintenance evidence first, then apply with a truthful record. Until then, do not describe RunnerLedger as "widely adopted", "production-ready", "enterprise-grade" or "critical infrastructure".
+RunnerLedger is a new, small, maintainer-focused developer tool. It is **newly public and not yet a widely used or critical open-source project**, and there are no verified external users, stars, downloads, testimonials or production deployments to cite. The right strategy is to earn real usage and maintenance evidence, then apply with a truthful record. Do not describe RunnerLedger as "widely adopted", "production-ready", "enterprise-grade" or "critical infrastructure".
 
 What RunnerLedger can honestly offer today:
 
-- A working local alpha (`v0.1.0` in source) that turns GitHub Actions workflow YAML into explained, severity-ranked findings and a transparent 0–100 heuristic score.
+- A working public alpha (`v0.1.0`, tagged and released on 2026-12-21) that turns GitHub Actions workflow YAML into explained, severity-ranked findings and a transparent 0–100 heuristic score.
 - An optional read-only runtime mode that estimates billable minutes and highlights failure, retry, concentration and slow-workflow signals from recent GitHub Actions runs and jobs.
 - A deliberately small, local-first design: Python 3.11+, one runtime dependency (`PyYAML`), no SaaS account, no telemetry and no repository writes.
 - A concrete, narrowly scoped plan for how Codex/ChatGPT would be used to improve triage, test coverage, documentation and release hygiene.
+- Public, verifiable artifacts: MIT-licensed repository, green CI on Python 3.11–3.13, tagged release and a hosted synthetic demo. These establish that the software is real and maintained at the initial-release level; they do **not** establish adoption.
 
 ## 2. Official program snapshot — accessed 2026-12-21
 
@@ -32,9 +33,9 @@ Source: [Codex for Open Source | OpenAI](https://openai.com/form/codex-for-oss/)
 
 **Unknowns to keep explicitly marked in our own planning:** exact eligibility thresholds, geographic or account restrictions not shown in the page text reviewed, expected review time, whether a brand-new project with no external adoption is competitive, and any obligation or reporting requirement attached to benefits. If the official page changes, the page and terms win over this document.
 
-## 3. Current verified checkpoint (local only)
+## 3. Current verified checkpoint (public alpha)
 
-These facts were checked in the local workspace on 2026-12-21. They are **local evidence**, not public adoption metrics.
+These facts were checked on 2026-12-21. Public links were verified on GitHub; local runtime details are from the workspace. None of this is adoption evidence.
 
 | Check | Observed result | Evidence / command | Status |
 | --- | --- | --- | --- |
@@ -44,7 +45,12 @@ These facts were checked in the local workspace on 2026-12-21. They are **local 
 | Rule catalog | 12 static rules (`RL000`, `RL101`–`RL111`) and 6 runtime rules (`RT201`–`RT206`) | [`docs/rules.md`](rules.md), [`src/runnerledger/rules.py`](../src/runnerledger/rules.py), [`src/runnerledger/runtime.py`](../src/runnerledger/runtime.py) | In source |
 | Runtime live mode | Unit tests exercise runtime aggregation and GitHub client behavior; a real GitHub API run was **not** part of this checkpoint | [`tests/test_runtime.py`](../tests/test_runtime.py), [`tests/test_github.py`](../tests/test_github.py) | Live end-to-end validation still required |
 | License | MIT, copyright 2026 mxuende | [`LICENSE`](../LICENSE) | In repo |
-| Public release | **None verified**: no public repo URL, no tag/release, no CI run URL, no PyPI listing, no hosted demo URL | Local folder only; README/PyPI/GitHub Pages links are forward-looking until publication | **Not ready to submit** |
+| Public repository | https://github.com/mxuende/runnerledger is public with MIT license, README, issues, discussions and GitHub Pages enabled | `gh repo view mxuende/runnerledger`; public URLs return HTTP 200 | Verified public |
+| Public CI | Run https://github.com/mxuende/runnerledger/actions/runs/50777392011 is green for `test (3.11)`, `test (3.12)`, `test (3.13)` and `demo-report` | `gh run view 50777392011` on 2026-12-21 | Verified public |
+| Hosted demo | Synthetic report live at https://mxuende.github.io/runnerledger/ | GitHub Pages build completed; HTTP 200 on 2026-12-21 | Verified public |
+| Release | `v0.1.0` tag/release created 2026-12-21 at https://github.com/mxuende/runnerledger/releases/tag/v0.1.0 | GitHub release page | Verified public |
+| Package registry | **Not published to PyPI**; README documents source install only | `pyproject.toml`; README quick start | Intentionally not published |
+| External adoption | **None verified**: no external users, stars, downloads, contributors, external issues/PRs or testimonials | GitHub repository | **Do not claim any** |
 
 The demo is a deliberately imperfect fixture used to exercise every report format. Its score and findings are real output from the fixture, **not** evidence of real-world savings, adoption or a production audit.
 
@@ -60,10 +66,9 @@ The demo is a deliberately imperfect fixture used to exercise every report forma
 
 ### 4.2 Gaps against the official signals — be candid
 
-- **No public repository yet.** The application form requires a public repository URL and public profile URL; both are placeholders today.
-- **No external usage or adoption evidence.** We cannot cite stars, downloads, users, testimonials, third-party mentions or "critical" importance. The 100/A self-scan is a self-check, not adoption.
-- **No public maintenance history yet.** No public issues, PR reviews, tagged releases or CI runs exist to demonstrate active maintenance. CI workflows are written, but not yet observed green on GitHub.
-- **Runtime mode has a local smoke-test record, but no public CI or broad field validation yet.** Local tests and read-only public-repository smoke tests are recorded in [`docs/verification.md`](verification.md); runtime figures are estimates from the public API, not a billing statement.
+- **Newly public; no external usage or adoption evidence.** The repository, CI and release are live, but we cannot cite external stars, downloads, users, testimonials, third-party mentions or "critical" importance. The 100/A self-scan is a self-check, not adoption.
+- **Thin public maintenance history.** The initial release commit, a green CI run, a tag/release and public docs exist. There are no external issues, merged external PRs, co-maintainers or weeks of triage history yet; do not present the initial release as a track record.
+- **Runtime mode has local smoke tests and public CI, but limited field validation.** Local tests and read-only public-repository smoke tests are recorded in [`docs/verification.md`](verification.md); runtime figures are estimates from the public API, not a billing statement.
 - **Early alpha and known scope limits.** Static rules do not resolve arbitrary GitHub expressions, external reusable workflows or composite actions; runtime figures are estimates, not a bill; no SARIF, GitHub App or automatic fix PRs yet.
 - **Single maintainer, new project.** That is acceptable for an early open-source tool, but it is not the same as a broadly adopted critical project. Do not overstate the maintainer history.
 
@@ -71,11 +76,11 @@ The demo is a deliberately imperfect fixture used to exercise every report forma
 
 > RunnerLedger is a small, local-first ledger for maintainers who want to find wasted GitHub Actions minutes, fragile workflows and practical fixes without adding a SaaS dependency. It complements YAML linters and full security scanners by combining conservative static rules with optional, read-only GitHub Actions runtime estimates in one transparent score. It is an early alpha seeking real maintainer feedback, not a finished platform or a replacement for billing data.
 
-The application should be framed as **early-stage, useful, and worth supporting to grow** — not as an already-critical project. The official page invites projects that do not neatly fit to apply and explain their ecosystem role; that is different from inventing adoption. Build public evidence first, then decide when to submit.
+The application should be framed as **early-stage, useful, and worth supporting to grow** — not as an already-critical project. The official page invites projects that do not neatly fit to apply and explain their ecosystem role; that is different from inventing adoption. The minimum public artifacts now exist; real external feedback is the main missing signal, and it should not be inflated.
 
 ## 5. Repository readiness checklist
 
-### 5.1 Already present locally
+### 5.1 Already present in the public repository
 
 - [x] MIT license in [`LICENSE`](../LICENSE), matching `pyproject.toml` and README.
 - [x] README covers purpose, quick start, CLI, rules, scoring, configuration, GitHub Action, JSON schema, design principles and status ([`README.md`](../README.md)).
@@ -88,21 +93,25 @@ The application should be framed as **early-stage, useful, and worth supporting 
 - [x] Local test checkpoint: **115 tests pass** on Python 3.14.8; test methods live in nine modules: `test_analyze`, `test_cli`, `test_config`, `test_github`, `test_renderers`, `test_rules`, `test_runtime`, `test_scoring`, `test_workflows`. The suite includes CLI exit-code/output tests, analyze integration tests and renderer escaping tests.
 - [x] Local self-scan and synthetic demo outputs verified; static reports and JSON are present under [`docs/`](.).
 - [x] Draft launch kit and channel-specific copy exist in [`docs/launch-kit.md`](launch-kit.md) and [`docs/launch-plan.md`](launch-plan.md).
+- [x] Public repository, MIT license, README, issue/PR templates and GitHub Pages demo are live at https://github.com/mxuende/runnerledger and https://mxuende.github.io/runnerledger/.
+- [x] Public CI is green for Python 3.11, 3.12, 3.13 and the demo-report job: https://github.com/mxuende/runnerledger/actions/runs/50777392011.
+- [x] `v0.1.0` is tagged and released: https://github.com/mxuende/runnerledger/releases/tag/v0.1.0.
+- [x] A real HTML dashboard screenshot (`assets/dashboard.png`) was captured from the generated `docs/index.html` and is labeled synthetic.
 
-### 5.2 Must complete before applying
+### 5.2 Publication checklist and remaining gaps
 
-- [ ] Publish the repository publicly and set a truthful GitHub description, topics, homepage and public maintainer profile. Use `[REPO_URL]` / `[PUBLIC_PROFILE_URL]` only as temporary placeholders internally.
-- [ ] Verify every README and `pyproject.toml` URL, badge and install command resolves. Either publish `v0.1.0` to PyPI or remove/replace the PyPI badge and PyPI-only instructions until it exists. Confirm GitHub Pages demo URL before linking it.
-- [ ] Tag and publish a real `v0.1.0` release with notes grounded in [`CHANGELOG.md`](../CHANGELOG.md); record the actual `[RELEASE_URL]`.
-- [ ] Observe green CI on the default branch across Python 3.11–3.13; record `[CI_URL]`. Local tests on Python 3.14.8 do not substitute for those CI runs.
-- [ ] Run a live read-only `--runtime` smoke test on a repository you control; record only sanitized, reproducible results. Do not publish tokens or private workflow contents.
-- [ ] Enable Issues, Discussions and private vulnerability reporting; confirm the contact method in [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) is real and reachable.
-- [ ] Add only real `good first issue` items (if any) and verify the issue/PR templates render.
-- [ ] Host the generated demo and clearly label it **synthetic**. Add a real terminal/dashboard screenshot produced from the actual tool; see [`docs/launch-kit.md`](launch-kit.md). Do not imply the demo is a real customer or a savings case study.
+- [x] Repository is public with truthful description, topics and homepage; public maintainer profile is visible. https://github.com/mxuende/runnerledger / https://github.com/mxuende
+- [x] README links, badges and install commands resolve. `v0.1.0` is **not published to PyPI**; README has no PyPI badge and documents source install only. GitHub Pages demo URL is live.
+- [x] `v0.1.0` is tagged and released with notes grounded in [`CHANGELOG.md`](../CHANGELOG.md): https://github.com/mxuende/runnerledger/releases/tag/v0.1.0.
+- [x] CI is green on the default branch for Python 3.11–3.13 plus demo-report: https://github.com/mxuende/runnerledger/actions/runs/50777392011.
+- [x] Live read-only `--runtime` smoke tests were run on public repositories and sanitized in [`docs/verification.md`](verification.md). No tokens or private workflow contents were recorded.
+- [x] Issues, Discussions and private vulnerability reporting are enabled.
+- [x] No `good first issue` items were added; there are no genuine contributor tasks yet. Issue/PR templates exist.
+- [x] Synthetic demo is hosted and clearly labeled; a real dashboard screenshot (`assets/dashboard.png`) was produced from actual HTML output. Do not imply the demo is a real customer or a savings case study.
 - [ ] Prepare an independent-maintainer feedback loop: ask a few maintainers (with permission) to run it on repositories they own, then record only real, attributable feedback. Never pressure or pay for positive feedback.
 - [x] CLI, analyze, renderer and rule tests are present locally (`test_cli`, `test_analyze`, `test_renderers`, `test_rules`); keep coverage claims tied to these tests rather than claiming exhaustive coverage.
 - [ ] Re-read the official program page and terms on submission day; update the date and any changed details in this pack.
-- [ ] Replace every `[PLACEHOLDER]` in the final answers with a live URL or a true statement. A placeholder in a submitted application is a failed readiness check.
+- [x] Every link in the final answers is a live URL or a true statement; no placeholder remains in this pack (checked 2026-12-21).
 
 ## 6. Draft answers to application prompts
 
@@ -110,8 +119,8 @@ The application should be framed as **early-stage, useful, and worth supporting 
 
 ### 6.1 Identity and role
 
-- **Public profile URL:** `[PUBLIC_PROFILE_URL]`
-- **Public repository URL:** `[REPO_URL]`
+- **Public profile URL:** `https://github.com/mxuende`
+- **Public repository URL:** `https://github.com/mxuende/runnerledger`
 - **Role:** Primary maintainer (select only if accurate). RunnerLedger is currently authored and maintained by mxuende. There are no external co-maintainers or contributors to claim.
 - **Email:** use the email associated with the ChatGPT account.
 
@@ -131,7 +140,7 @@ The project is early (`v0.1.0` alpha). Its purpose is to give a maintainer a use
 
 I am the primary maintainer and author of RunnerLedger. I designed the rule catalog and scoring model, implemented the CLI and GitHub REST client, wrote the static and runtime rules, renderers, tests and documentation, and prepared the CI, release, security and contribution materials. My ongoing responsibilities are to triage reports, turn reproducible false positives into rule fixtures and tests, review and merge changes carefully, keep the documented thresholds honest, manage small releases and answer security reports through the process in [`SECURITY.md`](../SECURITY.md).
 
-RunnerLedger is new; I am not claiming a long public maintenance history or a team of contributors that does not exist. Before applying I will have public commits, a tagged release, green CI, issue/PR activity and real maintainer feedback to substantiate this section. I will also describe any other open-source maintenance I actually do on `[PUBLIC_PROFILE_URL]`.
+RunnerLedger is new. The public repository now has the initial release commit, a tagged `v0.1.0` release, a green CI run on Python 3.11–3.13 and public documentation. It does **not** yet have external issues, merged external PRs, co-maintainers or user testimonials. I am not claiming a long public maintenance history or a team of contributors that does not exist. I will also describe any other open-source maintenance I actually do on `https://github.com/mxuende`.
 
 ### 6.5 Why it matters
 
@@ -158,7 +167,7 @@ Success for this plan would be measured by real maintenance outcomes: reproducib
 - **Conservative by design.** Rules skip workflows they cannot reason about and prefer a missed optimization over a false alarm; findings include the rule, location, evidence and suggested fix.
 - **Read-only boundary.** Static mode reads local YAML only. Runtime mode uses `urllib.request` with GET requests, optional token only in the Authorization header, local JSON caching and no repository writes. Tokens are not written to reports or caches.
 - **Small dependency surface.** Python 3.11+, one runtime dependency (`PyYAML`), standard-library TOML/HTTP, `unittest` suite. Terminal, Markdown, JSON (schema 1.0) and self-contained HTML reports; composite Action included.
-- **Evidence available today.** 115 local tests pass (including dedicated CLI, analyze and renderer tests); self-scan is 100/A on 3 workflows with 0 findings; the synthetic demo is 56/D with 20 findings across 2 intentionally flawed workflows. These are local checks, not adoption metrics.
+- **Evidence available today.** Public repository with `v0.1.0` tag/release, green CI on Python 3.11–3.13 plus demo-report (run `50777392011`), and a hosted synthetic demo. Locally, 115 tests pass (including dedicated CLI, analyze and renderer tests); self-scan is 100/A on 3 workflows with 0 findings; the synthetic demo is 56/D with 20 findings across 2 intentionally flawed workflows. These are verification and self-check facts, not adoption metrics.
 
 ### 6.8 Novelty and relationship to existing tools
 
@@ -166,7 +175,7 @@ RunnerLedger does not claim to be the only or first GitHub Actions tool. Linters
 
 ### 6.9 Who uses it? Adoption evidence
 
-**Current truthful answer:** RunnerLedger is not publicly released as of 2026-12-21, so I cannot report external users, stars, downloads, contributors, testimonials or production usage. The current evidence is local: 115 passing tests (including dedicated CLI, analyze and renderer tests), a clean self-scan, and a synthetic demo report. After launch I will report only real, verifiable signals such as public issues, merged external PRs, releases and voluntary feedback, and I will not purchase or fabricate engagement.
+**Current truthful answer:** RunnerLedger became public on 2026-12-21 as a `v0.1.0` alpha. I cannot report external users, stars, downloads, contributors, testimonials or production usage. The current evidence is a public repository, a green CI run on Python 3.11–3.13, a tagged release, a hosted synthetic demo, 115 passing local tests (including dedicated CLI, analyze and renderer tests) and a clean self-scan. There are no external issues, merged external PRs or third-party feedback yet. I will report only real, verifiable signals as they arrive and will not purchase or fabricate engagement.
 
 If asked for usage numbers before any exist, say "none verified yet" rather than estimating. A blank or zero is more credible than invented adoption.
 
@@ -185,43 +194,44 @@ If asked for usage numbers before any exist, say "none verified yet" rather than
 - Static analysis reads YAML only; it does not resolve arbitrary expressions, remote reusable workflows, composite actions or organization-level rulesets, and it may miss script-level optimizations.
 - Runtime figures are **estimates** from public API data and standard list prices with per-job rounding. Private repos, included minutes, larger runners, discounts, taxes and billing differences can change the real bill. GitHub API rate limits and pagination caps apply.
 - No SARIF output, GitHub App, auto-fix PRs or hosted SaaS in this version. The HTML report is self-contained with inline CSS/JS, but reports may include repository/workflow text and should be reviewed before publishing.
-- Read-only runtime smoke tests on public repositories are recorded in [`docs/verification.md`](verification.md), including a partial-data case. Public CI on Python 3.11–3.13 and broad field validation are not yet verified in this checkpoint; test them before claiming them.
-- The demo is synthetic. The project has no external adoption yet.
+- Read-only runtime smoke tests on public repositories are recorded in [`docs/verification.md`](verification.md), including a partial-data case. Public CI on Python 3.11–3.13 is green for `v0.1.0`; broad field validation and large-repository behavior are still unproven.
+- The demo is synthetic. The project has no external adoption or third-party maintenance feedback yet.
 
 ### 6.12 Short additional-information answer
 
-I am preparing RunnerLedger as a focused, local-first maintainer tool and would use Codex to increase the quality and reliability of maintenance — reproducing issues, adding regression tests, reviewing changes and keeping documentation honest — while retaining human review and a small, read-only security boundary. I am applying only after the project has a public repository, a real release and active maintenance evidence, and I will report its adoption truthfully, including if it is still small.
+I am applying as the primary maintainer of RunnerLedger, a newly public `v0.1.0` alpha: a focused, local-first maintainer tool with a tagged release, green CI on Python 3.11–3.13 and a hosted synthetic demo, but no external users or feedback yet. I would use Codex to increase the quality and reliability of maintenance — reproducing issues, adding regression tests, reviewing changes and keeping documentation honest — while retaining human review and a small, read-only security boundary. I will report adoption truthfully, including that it is still small.
 
-## 7. Evidence links to add after publication
+## 7. Evidence links — verified on 2026-12-21
 
-Use this table as the final fact-check before submitting. Only replace a placeholder with a URL that resolves publicly and supports the exact claim.
+Use this table as the final fact-check before submitting. Only cite a URL that resolves publicly and supports the exact claim.
 
-| Claim to support | Evidence to add | Placeholder / current status | How to capture |
+| Claim to support | Evidence | Current status | Verification note |
 | --- | --- | --- | --- |
-| Public project exists | GitHub repository URL; public maintainer profile | `[REPO_URL]`, `[PUBLIC_PROFILE_URL]` — not yet available | Publish repository and set profile visibility public |
-| Maintainer identity and role | Public GitHub profile showing contribution/ownership context | `[PUBLIC_PROFILE_URL]` | Add any real prior OSS work; do not claim others' projects |
-| Working software and install path | Tagged release page and package/source install URL | `[RELEASE_URL]`, `[PYPI_URL]` — pending publication | Tag `v0.1.0`; publish PyPI only if actually uploaded, otherwise link source install |
-| Tests pass in public CI | Default-branch CI run URL for Python 3.11–3.13 | `[CI_URL]` — workflow exists locally, not yet run publicly | Push public repo, confirm all matrix jobs green |
-| Real demo artifact | Hosted HTML demo URL generated from synthetic fixture | `[DEMO_URL]` — pending GitHub Pages | Publish `docs/index.html`; label "synthetic demo repo" |
-| Transparent rules and scoring | [`docs/rules.md`](rules.md) and [`docs/architecture.md`](architecture.md) | Present locally; link after publication | Keep docs in sync with code |
-| License | [`LICENSE`](../LICENSE) (MIT) | Present locally | Link from application if requested |
-| Maintained actively | Public commit history, issues/discussions, PR review, changelog, release history | `[ISSUE_FEEDBACK_URL]`, `[PR_URL]`, `[RELEASE_URL]` — no public activity yet | Let real activity accumulate; link only actual items |
-| Real usage / feedback | Public issues or discussions with permission; real external PRs; voluntary testimonials | `[FEEDBACK_URL]` — none verified yet | Ask users for permission; quote accurately; never invent |
-| No fabricated metrics | Honest status in README and application; public repository history | `[REPO_URL]` | Keep claims consistent across README, release notes and application |
+| Public project exists | GitHub repository; public maintainer profile | https://github.com/mxuende/runnerledger and https://github.com/mxuende are public | Verified 2026-12-21; load without login |
+| Maintainer identity and role | Public GitHub profile | https://github.com/mxuende | Public profile; no other OSS projects claimed |
+| Working software and install path | Tagged release page; source install in README | https://github.com/mxuende/runnerledger/releases/tag/v0.1.0 — live. PyPI is **not** published. | Source install documented; no PyPI badge |
+| Tests pass in public CI | Default-branch CI run for Python 3.11–3.13 | https://github.com/mxuende/runnerledger/actions/runs/50777392011 — green (`test (3.11)`, `test (3.12)`, `test (3.13)`, `demo-report`) | Verified via `gh run view` |
+| Real demo artifact | Hosted HTML demo from synthetic fixture | https://mxuende.github.io/runnerledger/ — live; labeled synthetic | Verified HTTP 200 |
+| Real screenshot | Actual HTML dashboard capture | `assets/dashboard.png` in the public repo; https://github.com/mxuende/runnerledger/blob/main/assets/dashboard.png | Captured from `docs/index.html`; labeled synthetic |
+| Transparent rules and scoring | [`docs/rules.md`](rules.md) and [`docs/architecture.md`](architecture.md) | Public in repository | Keep docs in sync with code |
+| License | [`LICENSE`](../LICENSE) (MIT) | Public in repository | Link from application if requested |
+| Maintained actively | Commit history, issues/discussions, PR review, changelog, release history | Initial release commit, `v0.1.0` tag/release and green CI; no external issues/PRs yet | **Thin:** initial maintenance evidence only |
+| Real usage / feedback | Public issues/discussions with permission; external PRs; voluntary testimonials | https://github.com/mxuende/runnerledger/discussions — none verified yet | **Do not claim any** |
+| No fabricated metrics | Honest status in README and application; public repository history | https://github.com/mxuende/runnerledger | Keep claims consistent across README, release notes and application |
 
-Internal evidence already available in the repository: [`README.md`](../README.md), [`docs/architecture.md`](architecture.md), [`docs/rules.md`](rules.md), [`CHANGELOG.md`](../CHANGELOG.md), [`LICENSE`](../LICENSE), [`docs/demo-report.md`](demo-report.md), [`src/runnerledger/`](../src/runnerledger), [`tests/`](../tests), [`examples/demo-repo`](../examples/demo-repo), [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). These are supporting local artifacts, not replacements for a public repository and public CI.
+Supporting artifacts in the public repository: [`README.md`](../README.md), [`docs/architecture.md`](architecture.md), [`docs/rules.md`](rules.md), [`CHANGELOG.md`](../CHANGELOG.md), [`LICENSE`](../LICENSE), [`docs/demo-report.md`](demo-report.md), [`docs/verification.md`](verification.md), [`src/runnerledger/`](../src/runnerledger), [`tests/`](../tests), [`examples/demo-repo`](../examples/demo-repo), [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). None of these is adoption evidence.
 
 ## 8. Go / no-go gate before pressing submit
 
-- [ ] Official page and terms re-read on submission day; program snapshot above updated.
-- [ ] Repository and public profile URLs are public and load without login.
-- [ ] README badges, PyPI link, Pages link, install commands and release links all resolve; no placeholder remains.
-- [ ] `v0.1.0` tag/release is real; CI is green on the default branch for Python 3.11–3.13; `[CI_URL]` recorded.
+- [ ] Official page and terms re-read on submission day; program snapshot above updated. (Still required immediately before any submission.)
+- [x] Repository and public profile URLs are public and load without login.
+- [x] README badges, Pages link, install commands and release links resolve; no placeholder remains. PyPI is intentionally not published and not advertised.
+- [x] `v0.1.0` tag/release is real; CI is green on the default branch for Python 3.11–3.13; `https://github.com/mxuende/runnerledger/actions/runs/50777392011` recorded.
 - [x] Runtime mode has a real, sanitized smoke-test record in [`docs/verification.md`](verification.md) (public repositories; no token or private workflow content recorded).
-- [ ] Every number in the application matches a dated artifact; synthetic demo is labeled synthetic; no adoption claim is unverified.
-- [ ] Maintainer story includes only real roles and contributions.
+- [ ] Every number in the application matches a dated artifact; synthetic demo is labeled synthetic; no adoption claim is unverified. (Final fact-check before submitting.)
+- [x] Maintainer story includes only real roles and contributions.
 - [ ] There is at least some real public maintenance/feedback evidence; if not, wait and keep building rather than submitting a placeholder or inflated story.
-- [ ] Plan for Codex/ChatGPT use is concrete, privacy-conscious and human-reviewed.
-- [ ] Submission saved with date and exact text for follow-up consistency.
+- [x] Plan for Codex/ChatGPT use is concrete, privacy-conscious and human-reviewed.
+- [ ] Submission saved with date and exact text for follow-up consistency. (Not submitted yet.)
 
-**Bottom line:** RunnerLedger has a useful, honest local alpha and a coherent Codex use case. It has not yet earned the public adoption/maintenance signals the program looks for. Publish, get real feedback, keep the evidence trail clean, then apply for the chance at the six-month ChatGPT Pro benefit — without treating selection as guaranteed.
+**Bottom line:** RunnerLedger is now a real public `v0.1.0` alpha with a tagged release, green CI, a hosted synthetic demo and a coherent Codex use case. It still lacks external adoption and third-party maintenance feedback, which are the program's strongest signals. Keep building; if applying now, acknowledge that gap plainly and do not treat selection as guaranteed.

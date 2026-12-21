@@ -1,6 +1,6 @@
 # RunnerLedger launch kit
 
-> **Status date:** 2026-12-21. RunnerLedger is currently **local-only and not yet publicly released**. Everything below is a draft asset to publish only after the real repository, release, CI run, demo and screenshots exist. Tokens in square brackets such as `[REPO_URL]` are **placeholders, not live links**; replace them before publishing. Never ship a placeholder in a public README, release or application.
+> **Status date:** 2026-12-21. RunnerLedger `v0.1.0` alpha is **publicly available** at https://github.com/mxuende/runnerledger. The repository, release, green CI run, hosted synthetic demo and HTML dashboard screenshot exist. The package is **not published to PyPI**. Channel posts below remain drafts: publish only where community rules allow and never claim adoption that has not happened.
 
 ## 1. Concise repository description
 
@@ -12,7 +12,7 @@ Shorter variant:
 
 > Maintainer-first ledger for GitHub Actions cost and workflow fragility. Local-first, read-only, early alpha.
 
-PyPI/project one-line description (matches `pyproject.toml` intent):
+Project one-line description (matches `pyproject.toml` intent):
 
 > Maintainer-first ledger for GitHub Actions: find wasted minutes, fragile workflows, and cost-saving fixes.
 
@@ -48,17 +48,19 @@ No SaaS account. No telemetry. No workflow writes. No token required for static 
 [Quick start](#quick-start) · [Synthetic demo](docs/demo-report.md) · [Rules](docs/rules.md) · [Roadmap](docs/roadmap.md)
 ```
 
-**Badges:** keep only badges backed by live endpoints. The existing README's CI, PyPI and license badges are aspirational until publication; do not publish a PyPI badge unless `[PYPI_URL]` resolves. Once live, use real `[CI_URL]` and `[PYPI_URL]` (if published) or remove those badges.
+**Badges:** the README currently shows CI (live workflow badge), Python, MIT, no telemetry and alpha. There is **no PyPI badge** because the package is not published to PyPI; install from source. Do not add a PyPI badge or `pip install runnerledger` instructions until a real package page exists.
 
-**Hero image:** add only after a real screenshot exists. Suggested Markdown once the asset is committed (see section 4):
+**Hero image:** `assets/dashboard.png` is a real capture of the generated HTML report for the synthetic demo. Markdown used in the README:
 
 ```markdown
-![RunnerLedger terminal report showing 56/100 and 20 findings on the synthetic demo repo](assets/demo-terminal.png)
+![RunnerLedger HTML dashboard for the synthetic demo repository: 56/100, grade D, 20 findings](assets/dashboard.png)
 ```
 
-## 4. Demo screenshot and placeholder guidance
+Caption: *Screenshot of the generated HTML report for the synthetic `examples/demo-repo` fixture (static mode): 2 intentionally flawed workflows, 20 findings, 56/100 grade D. Demo data, not a real customer or savings claim.*
 
-**Current state:** `assets/` is empty; no screenshot exists yet. `[SCREENSHOT_URL]` and `[DASHBOARD_SCREENSHOT_URL]` are placeholders until real captures are produced. Do not publish a hand-drawn mockup as if it were actual output.
+## 4. Demo screenshot guidance
+
+**Current state:** `assets/dashboard.png` exists and is a real 1440×1050 capture of the generated `docs/index.html` in headless Edge. It is labeled synthetic everywhere it appears. No terminal screenshot or GIF has been produced yet; those remain optional. Do not publish a hand-drawn mockup as if it were actual output.
 
 ### What to capture
 
@@ -76,14 +78,13 @@ No SaaS account. No telemetry. No workflow writes. No token required for static 
 
 ### Where to save and how to label
 
-- Suggested paths: `assets/demo-terminal.png` and `assets/demo-dashboard.png` (create the directory/file only when the real capture is ready; `assets/` is currently empty).
-- Suggested README image lines:
+- Actual path: `assets/dashboard.png` (HTML dashboard capture, committed). Optional future paths: `assets/demo-terminal.png` for a terminal capture.
+- README image line currently in use:
   ```markdown
-  ![RunnerLedger terminal report on the synthetic demo repo: 56/100, grade D, 20 findings](assets/demo-terminal.png)
-  ![RunnerLedger HTML dashboard for the synthetic demo repo](assets/demo-dashboard.png)
+  ![RunnerLedger HTML dashboard for the synthetic demo repository: 56/100, grade D, 20 findings](assets/dashboard.png)
   ```
 - Caption to place beside/below the image: **"Synthetic demo fixture: 2 intentionally flawed workflows, 20 findings, 56/100 (static mode). Not a real customer or savings claim."**
-- If hosting externally instead, replace `assets/...` with `[SCREENSHOT_URL]` / `[DASHBOARD_SCREENSHOT_URL]` only after the URL is live.
+- If hosting externally instead, use `https://github.com/mxuende/runnerledger/blob/main/assets/dashboard.png` once committed and pushed (verify it resolves).
 - Redact tokens, private repository names, local user paths and private workflow content. Check readability at GitHub's scaled display width and provide descriptive alt text.
 
 ## 5. Social preview copy
@@ -105,7 +106,7 @@ Metadata copy:
 
 Optional short social post (publish only after release):
 
-> RunnerLedger v0.1.0 alpha is out: a local-first, read-only CLI that audits GitHub Actions YAML and optional run history for wasted minutes, fragile workflows and cost-saving fixes. 12 static + 6 runtime rules, a transparent score, no telemetry, one runtime dependency. The demo is a synthetic fixture, not a customer case. Feedback welcome: [REPO_URL]
+> RunnerLedger v0.1.0 alpha is out: a local-first, read-only CLI that audits GitHub Actions YAML and optional run history for wasted minutes, fragile workflows and cost-saving fixes. 12 static + 6 runtime rules, a transparent score, no telemetry, one runtime dependency. The demo is a synthetic fixture, not a customer case. Feedback welcome: https://github.com/mxuende/runnerledger
 
 ## 6. GitHub topics
 
@@ -127,12 +128,12 @@ developer-tools
 
 ## 7. Release notes for v0.1.0
 
-> **Draft only.** Publish after tagging the actual release, running CI and replacing placeholders. If the public tag date differs from 2026-12-21 currently recorded in `CHANGELOG.md`, update the changelog and release date together.
+> **Release copy.** `v0.1.0` was tagged on 2026-12-21 and the live GitHub release uses generated notes from the commit history; this is the human-readable long-form version kept for launch posts and future release pages. If the public tag date differs from 2026-12-21 recorded in `CHANGELOG.md`, update the changelog and release date together.
 
 ````markdown
 # RunnerLedger v0.1.0 — initial alpha
 
-**Release date:** [RELEASE_DATE]
+**Release date:** 2026-12-21
 
 RunnerLedger is a local-first, read-only CLI for maintainers who want to find wasted GitHub Actions minutes, fragile workflows and practical fixes without adding a SaaS account.
 
@@ -148,7 +149,7 @@ RunnerLedger is a local-first, read-only CLI for maintainers who want to find wa
 ## Quick start
 
 ```bash
-git clone [REPO_URL]
+git clone https://github.com/mxuende/runnerledger
 cd runnerledger
 python -m pip install -e .
 runnerledger scan . --no-color
@@ -156,7 +157,7 @@ runnerledger scan examples/demo-repo --no-color
 runnerledger scan examples/demo-repo --format html -o report.html
 ```
 
-If `v0.1.0` is published to PyPI, also verify and list `python -m pip install runnerledger==0.1.0`; until then, use the source install above. Hosted demo: [DEMO_URL].
+PyPI is **not** published; use the source install above. Hosted demo: https://mxuende.github.io/runnerledger/.
 
 ## Verification
 
@@ -166,7 +167,7 @@ Local checkpoint on 2026-12-21 (not a substitute for public CI):
 - Self-scan: 3 workflows, 0 findings, 100/100 grade A (static only).
 - Synthetic demo: 2 intentionally flawed workflows, 20 findings (1 critical, 10 medium, 9 low), 56/100 grade D (static only). This is a fixture, not a real customer or savings case study.
 
-Public CI: [CI_URL] — replace only after the default-branch run is green on Python 3.11–3.13.
+Public CI: https://github.com/mxuende/runnerledger/actions/runs/50777392011 — green on Python 3.11, 3.12 and 3.13 plus the demo-report job.
 
 ## Known limitations
 
@@ -174,14 +175,14 @@ Public CI: [CI_URL] — replace only after the default-branch run is green on Py
 - Static analysis reads YAML only and does not resolve arbitrary GitHub expressions, remote reusable workflows, composite actions or organization-level rulesets.
 - Runtime figures are estimates from public API data and standard list prices with per-job rounding; private repos, included minutes, larger runners, discounts and billing differences can change the real bill. Not a billing statement.
 - No SARIF output, GitHub App, automatic fix PRs or hosted SaaS dashboard yet.
-- Public CI on Python 3.11–3.13 is still to be validated before making stronger claims. Read-only runtime smoke results on public repositories are recorded in [`docs/verification.md`](verification.md); they are estimates, not a billing statement.
+- Public CI on Python 3.11–3.13 is green for `v0.1.0`; this does not validate every environment or edge case. Read-only runtime smoke results on public repositories are recorded in [`docs/verification.md`](verification.md); they are estimates, not a billing statement.
 
 ## Feedback and security
 
-- Issues: [REPO_URL]/issues
-- Discussions: [DISCUSSIONS_URL]
+- Issues: https://github.com/mxuende/runnerledger/issues
+- Discussions: https://github.com/mxuende/runnerledger/discussions
 - Security reports: follow `SECURITY.md` (do not open a public issue for vulnerabilities).
-- Full changelog: [RELEASE_URL] / `CHANGELOG.md`.
+- Full changelog: https://github.com/mxuende/runnerledger/releases/tag/v0.1.0 / `CHANGELOG.md`.
 
 RunnerLedger is MIT licensed. Thanks for trying an early release — feedback on false positives, rule thresholds and runtime estimation assumptions is especially useful.
 ````
@@ -198,7 +199,7 @@ RunnerLedger is MIT licensed. Thanks for trying an early release — feedback on
 | 35–45s | Run `runnerledger rules --category cost` | "The rule catalog is built in, so you can inspect the checks and thresholds instead of treating the score as a black box." |
 | 45–60s | Run `runnerledger scan examples/demo-repo --format html -o report.html`, then open `report.html` | "Reports are available as terminal, Markdown, JSON or a self-contained HTML dashboard. This is the actual HTML report for the synthetic demo." |
 | 60–75s | Show README or repository page | "Runtime mode is optional: it uses read-only GitHub API GET requests to estimate billable minutes and flag failure, retry and concentration patterns. It is an estimate, not a billing statement. RunnerLedger is v0.1.0 alpha, MIT, Python 3.11+, one runtime dependency, no telemetry." |
-| 75–85s | Show `[REPO_URL]` and `[DEMO_URL]` on screen | "Try it on a repo you maintain and tell us where rules are noisy or missed. Repo and synthetic demo are linked below. Feedback and minimal workflow reproductions are very welcome." |
+| 75–85s | Show `https://github.com/mxuende/runnerledger` and `https://mxuende.github.io/runnerledger/` on screen | "Try it on a repo you maintain and tell us where rules are noisy or missed. Repo and synthetic demo are linked below. Feedback and minimal workflow reproductions are very welcome." |
 
 **Copy-paste commands shown in the demo:**
 
@@ -210,7 +211,7 @@ runnerledger scan examples/demo-repo --format html -o report.html
 # open report.html in a browser
 
 # Optional runtime view on a repository you maintain (read-only GETs):
-# runnerledger scan . --runtime [OWNER/REPO] --format markdown -o ci-report.md
+# runnerledger scan . --runtime OWNER/REPO --format markdown -o ci-report.md
 ```
 
 **If not installed (bash):**
@@ -221,17 +222,16 @@ PYTHONPATH=src python -m runnerledger scan examples/demo-repo --no-color
 
 Do not record the optional runtime command unless you have first run it successfully on a repository you control and redacted any private details.
 
-## 9. Placeholder replacement checklist
+## 9. Link and asset status
 
-| Placeholder | Replace with | Where used |
+| Asset / link | Current status | Where used |
 | --- | --- | --- |
-| `[REPO_URL]` | Public GitHub repository URL | README hero/social/release notes/launch posts |
-| `[DEMO_URL]` | Live GitHub Pages URL for the synthetic demo | README/release notes/posts |
-| `[RELEASE_URL]` | Public `v0.1.0` release URL | Release notes/application evidence |
-| `[CI_URL]` | Green default-branch CI run URL | Release notes/application evidence |
-| `[PYPI_URL]` | Real package page URL, only if published | README badges/install docs |
-| `[SCREENSHOT_URL]` | Hosted real terminal screenshot, or use committed `assets/...` | README hero |
-| `[DASHBOARD_SCREENSHOT_URL]` | Hosted real HTML dashboard screenshot | README/demo docs |
-| `[DISCUSSIONS_URL]` | Live Discussions URL | Release notes/feedback links |
-| `[PUBLIC_PROFILE_URL]` | Public maintainer profile | Codex OSS application |
-| `[RELEASE_DATE]` | Actual public release date | Release notes/CHANGELOG |
+| `https://github.com/mxuende/runnerledger` | Live public repository | README, release notes, launch posts |
+| `https://mxuende.github.io/runnerledger/` | Live GitHub Pages synthetic demo | README, release notes, posts |
+| `https://github.com/mxuende/runnerledger/releases/tag/v0.1.0` | Public `v0.1.0` release created 2026-12-21 | Release notes, application evidence |
+| `https://github.com/mxuende/runnerledger/actions/runs/50777392011` | Green default-branch CI run (Python 3.11–3.13 + demo-report) | Release notes, application evidence |
+| PyPI | **Not published.** No PyPI badge or PyPI install instructions. | README badges/install docs |
+| `assets/dashboard.png` | Real HTML dashboard screenshot of the synthetic demo, committed | README hero |
+| `https://github.com/mxuende/runnerledger/discussions` | Live Discussions enabled; no external threads yet | Release notes, feedback links |
+| `https://github.com/mxuende` | Public maintainer profile | Codex OSS application |
+| `2026-12-21` | Public release date | Release notes, CHANGELOG |

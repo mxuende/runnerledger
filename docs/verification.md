@@ -1,6 +1,6 @@
 # Verification record — 2026-12-21
 
-This is a local evidence record for the `v0.1.0` source tree. It is **not** public CI, a PyPI release, or adoption evidence. Re-run the commands on the final commit and in public CI before making release claims.
+This is the local evidence record for the `v0.1.0` source tree. It is **not** adoption evidence. The same source was subsequently pushed publicly: the first GitHub Actions run is green on Python 3.11, 3.12 and 3.13 plus the demo-report job (https://github.com/mxuende/runnerledger/actions/runs/50777392011), and `v0.1.0` was tagged and released on 2026-12-21 (https://github.com/mxuende/runnerledger/releases/tag/v0.1.0). The package is **not published to PyPI**. Local checks below remain the detailed record; public CI is the independent confirmation.
 
 ## Environment
 
@@ -67,10 +67,15 @@ $env:PYTHONPATH = "src;.deps"
 
 The `actions/toolkit` run shows the normal path: 20 runs, 24 jobs, one failed job, estimated 61.0 billable minutes and USD 1.464, with `runtime_complete=true`. The `cli/cli` run shows the partial-data path: one job fetch failed with a transient network error, the warning was recorded, `runtime_complete=false`, and the report was still produced without inventing missing data. These figures are estimates, not billing statements.
 
+## Public verification after local checkpoint
+
+- **GitHub Actions CI:** run https://github.com/mxuende/runnerledger/actions/runs/50777392011 is green. Jobs: `test (3.11)`, `test (3.12)`, `test (3.13)` and `demo-report`.
+- **Release:** `v0.1.0` tag and GitHub release at https://github.com/mxuende/runnerledger/releases/tag/v0.1.0.
+- **Hosted demo:** synthetic report at https://mxuende.github.io/runnerledger/.
+
 ## Not verified in this checkpoint
 
-- Public GitHub CI on Python 3.11–3.13.
-- PyPI publication or a tagged public release.
+- PyPI publication (intentionally not published; install from source).
 - Real users, stars, downloads, contributors, external issues/PRs or testimonials.
 - Behavior on private repositories, larger runners, or non-standard billing arrangements.
 
