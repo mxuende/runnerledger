@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "runnerledger",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-21T07:46:32Z",
+  "repository": "examples/demo-repo",
+  "config": {
+    "days": 30,
+    "max_runs": 100,
+    "max_workers": 4,
+    "ignore_workflows": [],
+    "ignore_rules": [],
+    "rates": {
+      "linux": 0.008,
+      "windows": 0.016,
+      "macos": 0.08
+    },
+    "min_score": null,
+    "cache_dir": ".runnerledger/cache"
+  },
+  "summary": {
+    "score": 56,
+    "grade": "D",
+    "grade_label": "At risk",
+    "workflows": 2,
+    "findings": 20,
+    "severity_counts": {
+      "critical": 1,
+      "medium": 10,
+      "low": 9
+    },
+    "rules": 12,
+    "runtime_available": false,
+    "runtime_complete": false
+  },
+  "score": {
+    "score": 56,
+    "grade": "D",
+    "grade_label": "At risk",
+    "static_score": 55.5,
+    "runtime_score": null,
+    "components": [
+      {
+        "key": "static",
+        "label": "Workflow hygiene",
+        "value": 55.5,
+        "maximum": 100.0,
+        "detail": "20 static findings; -44.5 points after per-rule caps"
+      }
+    ],
+    "summary": "Static hygiene 56/100. Add runtime data with --runtime for the full score."
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "name": "Demo CI",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "jobs": [
+        "build",
+        "lint"
+      ],
+      "concurrency": false,
+      "permissions_declared": false,
+      "parse_error": null
+    },
+    {
+      "path": ".github/workflows/pr-label.yml",
+      "name": "PR labeler",
+      "events": [
+        "pull_request_target"
+      ],
+      "jobs": [
+        "label"
+      ],
+      "concurrency": false,
+      "permissions_declared": false,
+      "parse_error": null
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "RL111",
+      "severity": "critical",
+      "title": "pull_request_target executes or checks out PR-controlled code",
+      "workflow": ".github/workflows/pr-label.yml",
+      "message": "pull_request_target workflow checks out or executes code from the pull request head.",
+      "suggestion": "Use `pull_request` for PR code, or isolate untrusted work in a separate workflow with read-only permissions and no secrets.",
+      "job": "label",
+      "step": 0,
+      "evidence": "actions/checkout@v4",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl111",
+      "weight": 6.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL101",
+      "severity": "medium",
+      "title": "No concurrency group cancels superseded runs",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Workflow has no `concurrency` group, so superseded runs are not cancelled.",
+      "suggestion": "Add a top-level `concurrency` group with `cancel-in-progress: true`.",
+      "job": null,
+      "step": null,
+      "evidence": "on: pull_request, push",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl101",
+      "weight": 5.0,
+      "category": "cost"
+    },
+    {
+      "rule_id": "RL101",
+      "severity": "medium",
+      "title": "No concurrency group cancels superseded runs",
+      "workflow": ".github/workflows/pr-label.yml",
+      "message": "Workflow has no `concurrency` group, so superseded runs are not cancelled.",
+      "suggestion": "Add a top-level `concurrency` group with `cancel-in-progress: true`.",
+      "job": null,
+      "step": null,
+      "evidence": "on: pull_request_target",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl101",
+      "weight": 5.0,
+      "category": "cost"
+    },
+    {
+      "rule_id": "RL102",
+      "severity": "medium",
+      "title": "Dependencies are installed without caching",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Job 'build' installs python dependencies without a dependency cache.",
+      "suggestion": "Enable `cache:` on the setup action or add `actions/cache` keyed on the lockfile.",
+      "job": "build",
+      "step": 2,
+      "evidence": "python -m pip install -r requirements.txt",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl102",
+      "weight": 4.0,
+      "category": "cost"
+    },
+    {
+      "rule_id": "RL102",
+      "severity": "medium",
+      "title": "Dependencies are installed without caching",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Job 'lint' installs python dependencies without a dependency cache.",
+      "suggestion": "Enable `cache:` on the setup action or add `actions/cache` keyed on the lockfile.",
+      "job": "lint",
+      "step": 1,
+      "evidence": "pip install ruff && ruff check .",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl102",
+      "weight": 4.0,
+      "category": "cost"
+    },
+    {
+      "rule_id": "RL104",
+      "severity": "medium",
+      "title": "Job has no timeout-minutes",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Job 'build' has no `timeout-minutes`; a stuck step can run for hours.",
+      "suggestion": "Add `timeout-minutes` sized to the job's normal p95 duration plus headroom.",
+      "job": "build",
+      "step": null,
+      "evidence": "runs-on: ubuntu-latest",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104",
+      "weight": 3.0,
+      "category": "reliability"
+    },
+    {
+      "rule_id": "RL104",
+      "severity": "medium",
+      "title": "Job has no timeout-minutes",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Job 'lint' has no `timeout-minutes`; a stuck step can run for hours.",
+      "suggestion": "Add `timeout-minutes` sized to the job's normal p95 duration plus headroom.",
+      "job": "lint",
+      "step": null,
+      "evidence": "runs-on: ubuntu-latest",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104",
+      "weight": 3.0,
+      "category": "reliability"
+    },
+    {
+      "rule_id": "RL104",
+      "severity": "medium",
+      "title": "Job has no timeout-minutes",
+      "workflow": ".github/workflows/pr-label.yml",
+      "message": "Job 'label' has no `timeout-minutes`; a stuck step can run for hours.",
+      "suggestion": "Add `timeout-minutes` sized to the job's normal p95 duration plus headroom.",
+      "job": "label",
+      "step": null,
+      "evidence": "runs-on: ubuntu-latest",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104",
+      "weight": 3.0,
+      "category": "reliability"
+    },
+    {
+      "rule_id": "RL106",
+      "severity": "medium",
+      "title": "Large build matrix",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Job 'build' expands to as many as 16 matrix jobs.",
+      "suggestion": "Move the full matrix to a scheduled workflow or trim OS/runtime combinations on pull requests.",
+      "job": "build",
+      "step": null,
+      "evidence": "estimated matrix size: 16",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl106",
+      "weight": 2.0,
+      "category": "cost"
+    },
+    {
+      "rule_id": "RL110",
+      "severity": "medium",
+      "title": "Workflow permissions are not explicit",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Workflow does not declare explicit `permissions`; the token may have broader access than needed.",
+      "suggestion": "Add top-level `permissions: contents: read` and grant write scopes only to the jobs that need them.",
+      "job": "build",
+      "step": null,
+      "evidence": "permissions: <unset>",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl110",
+      "weight": 3.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL110",
+      "severity": "medium",
+      "title": "Workflow permissions are not explicit",
+      "workflow": ".github/workflows/pr-label.yml",
+      "message": "Workflow does not declare explicit `permissions`; the token may have broader access than needed.",
+      "suggestion": "Add top-level `permissions: contents: read` and grant write scopes only to the jobs that need them.",
+      "job": "label",
+      "step": null,
+      "evidence": "permissions: <unset>",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl110",
+      "weight": 3.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL103",
+      "severity": "low",
+      "title": "push and pull_request triggers duplicate CI runs",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Workflow runs on both `push` and `pull_request`, which often duplicates CI for branch PRs.",
+      "suggestion": "Restrict `push` to the default branch (for example `branches: [main]`) or remove one trigger.",
+      "job": null,
+      "step": null,
+      "evidence": "on: push, pull_request",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl103",
+      "weight": 2.0,
+      "category": "cost"
+    },
+    {
+      "rule_id": "RL105",
+      "severity": "low",
+      "title": "Action reference is not pinned to a commit SHA",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Action 'actions/checkout@v4' uses a mutable ref instead of a full commit SHA.",
+      "suggestion": "Pin to a 40-character commit SHA (Dependabot can keep the pin updated).",
+      "job": "build",
+      "step": 0,
+      "evidence": "actions/checkout@v4",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105",
+      "weight": 1.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL105",
+      "severity": "low",
+      "title": "Action reference is not pinned to a commit SHA",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Action 'actions/setup-python@v5' uses a mutable ref instead of a full commit SHA.",
+      "suggestion": "Pin to a 40-character commit SHA (Dependabot can keep the pin updated).",
+      "job": "build",
+      "step": 1,
+      "evidence": "actions/setup-python@v5",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105",
+      "weight": 1.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL105",
+      "severity": "low",
+      "title": "Action reference is not pinned to a commit SHA",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Action 'actions/upload-artifact@v4' uses a mutable ref instead of a full commit SHA.",
+      "suggestion": "Pin to a 40-character commit SHA (Dependabot can keep the pin updated).",
+      "job": "build",
+      "step": 4,
+      "evidence": "actions/upload-artifact@v4",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105",
+      "weight": 1.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL105",
+      "severity": "low",
+      "title": "Action reference is not pinned to a commit SHA",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Action 'actions/checkout@v4' uses a mutable ref instead of a full commit SHA.",
+      "suggestion": "Pin to a 40-character commit SHA (Dependabot can keep the pin updated).",
+      "job": "lint",
+      "step": 0,
+      "evidence": "actions/checkout@v4",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105",
+      "weight": 1.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL105",
+      "severity": "low",
+      "title": "Action reference is not pinned to a commit SHA",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Action 'actions/cache@v4' uses a mutable ref instead of a full commit SHA.",
+      "suggestion": "Pin to a 40-character commit SHA (Dependabot can keep the pin updated).",
+      "job": "lint",
+      "step": 2,
+      "evidence": "actions/cache@v4",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105",
+      "weight": 1.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL105",
+      "severity": "low",
+      "title": "Action reference is not pinned to a commit SHA",
+      "workflow": ".github/workflows/pr-label.yml",
+      "message": "Action 'actions/checkout@v4' uses a mutable ref instead of a full commit SHA.",
+      "suggestion": "Pin to a 40-character commit SHA (Dependabot can keep the pin updated).",
+      "job": "label",
+      "step": 0,
+      "evidence": "actions/checkout@v4",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105",
+      "weight": 1.0,
+      "category": "security"
+    },
+    {
+      "rule_id": "RL108",
+      "severity": "low",
+      "title": "Cache key is not tied to a lockfile",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Cache key 'ruff-cache' in job 'lint' is not tied to a lockfile hash.",
+      "suggestion": "Include `hashFiles()` in the key so dependency changes invalidate the cache.",
+      "job": "lint",
+      "step": 2,
+      "evidence": "ruff-cache",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl108",
+      "weight": 2.0,
+      "category": "reliability"
+    },
+    {
+      "rule_id": "RL109",
+      "severity": "low",
+      "title": "Artifact retention is unbounded",
+      "workflow": ".github/workflows/ci.yml",
+      "message": "Artifact upload in job 'build' does not set `retention-days`.",
+      "suggestion": "Set `retention-days: 7` (or the shortest period that supports debugging).",
+      "job": "build",
+      "step": 4,
+      "evidence": "actions/upload-artifact@v4",
+      "docs_url": "https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl109",
+      "weight": 0.5,
+      "category": "cost"
+    }
+  ],
+  "runtime": null,
+  "runtime_findings": [],
+  "warnings": [],
+  "errors": []
+}

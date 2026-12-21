@@ -1,0 +1,77 @@
+name: RunnerLedger
+description: Audit GitHub Actions workflows for wasted minutes, fragility and cost-saving fixes (read-only).
+author: mxuende
+branding:
+  icon: bar-chart-2
+  color: blue
+
+inputs:
+  path:
+    description: Repository path to scan.
+    required: false
+    default: "."
+  format:
+    description: Report format (terminal, markdown, json, html).
+    required: false
+    default: "terminal"
+  output:
+    description: Optional file path for the report.
+    required: false
+    default: ""
+  fail-under:
+    description: Fail when the health score is below this value (0-100).
+    required: false
+    default: ""
+  runtime:
+    description: Optional owner/repo for read-only runtime analysis.
+    required: false
+    default: ""
+  token:
+    description: Token for runtime analysis (defaults to GITHUB_TOKEN).
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Install RunnerLedger
+      shell: bash
+      run: |
+        python -m pip install --quiet --disable-pip-version-check "$GITHUB_ACTION_PATH"
+    - name: Run RunnerLedger
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_RUNTIME: ${{ inputs.runtime }}
+        INPUT_TOKEN: ${{ inputs.token }}
+      run: |
+        set -euo pipefail
+        case "$INPUT_FORMAT" in
+          terminal|markdown|json|html) ;;
+          *) echo "runnerledger: invalid format '$INPUT_FORMAT'" >&2; exit 2 ;;
+        esac
+        args=(scan --format "$INPUT_FORMAT" --no-color)
+        if [ -n "$INPUT_OUTPUT" ]; then
+          args+=(--output "$INPUT_OUTPUT")
+        fi
+        if [ -n "$INPUT_FAIL_UNDER" ]; then
+          if ! [[ "$INPUT_FAIL_UNDER" =~ ^[0-9]+$ ]]; then
+            echo "runnerledger: fail-under must be an integer" >&2
+            exit 2
+          fi
+          args+=(--fail-under "$INPUT_FAIL_UNDER")
+        fi
+        if [ -n "$INPUT_RUNTIME" ]; then
+          if ! [[ "$INPUT_RUNTIME" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
+            echo "runnerledger: runtime must be owner/repo" >&2
+            exit 2
+          fi
+          args+=(--runtime "$INPUT_RUNTIME")
+        fi
+        if [ -n "$INPUT_TOKEN" ]; then
+          export GITHUB_TOKEN="$INPUT_TOKEN"
+        fi
+        runnerledger "${args[@]}" -- "$INPUT_PATH"

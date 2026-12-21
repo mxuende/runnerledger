@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="RunnerLedger v0.1.0">
+<title>RunnerLedger report — examples/demo-repo</title>
+<style>
+:root {
+  --bg: #0a0f1e;
+  --bg-soft: #0e1528;
+  --panel: #111a2f;
+  --panel-2: #16213a;
+  --border: rgba(148, 163, 184, 0.16);
+  --text: #e6edf7;
+  --muted: #93a4bf;
+  --faint: #6b7c96;
+  --accent: #58a6ff;
+  --accent-2: #7c8cff;
+  --green: #3fb950;
+  --yellow: #d6a02a;
+  --orange: #f0883e;
+  --red: #f85149;
+  --purple: #bc8cff;
+  --cyan: #39c5cf;
+  --shadow: 0 18px 50px rgba(2, 6, 18, 0.45);
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+[data-theme="light"] {
+  --bg: #f4f7fb;
+  --bg-soft: #eef3f9;
+  --panel: #ffffff;
+  --panel-2: #f3f6fb;
+  --border: rgba(15, 23, 42, 0.1);
+  --text: #101828;
+  --muted: #475467;
+  --faint: #667085;
+  --accent: #1f6feb;
+  --accent-2: #5b5bd6;
+  --green: #1a7f37;
+  --yellow: #9a6700;
+  --orange: #bc4c00;
+  --red: #cf222e;
+  --purple: #8250df;
+  --cyan: #0e7c86;
+  --shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 500px at 15% -10%, rgba(88, 166, 255, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(188, 140, 255, 0.12), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+.topbar { border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
+.brand svg { width: 26px; height: 26px; }
+.brand small { color: var(--muted); font-weight: 500; font-size: 12px; margin-left: 2px; }
+.actions { display: flex; gap: 8px; }
+button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; cursor: pointer; transition: border-color .15s, transform .15s, background .15s; }
+button:hover { border-color: var(--accent); transform: translateY(-1px); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { padding: 34px 0 40px; display: grid; gap: 22px; }
+.card { background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 94%, white 6%), var(--panel)); border: 1px solid var(--border); border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 34px 36px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: auto -80px -140px auto; width: 360px; height: 360px; background: radial-gradient(circle, rgba(88,166,255,.18), transparent 65%); pointer-events: none; }
+.eyebrow { font-size: 11px; letter-spacing: .16em; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+h1 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 12px; overflow-wrap: anywhere; }
+h2 { font-size: 20px; letter-spacing: -0.015em; margin: 0; }
+h3 { margin: 0; }
+.lede { color: var(--muted); font-size: 16px; max-width: 720px; margin: 0 0 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); }
+.chip b { color: var(--text); font-weight: 650; }
+.score-ring { position: relative; width: 168px; height: 168px; flex: none; }
+.score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--panel-2); stroke-width: 11; }
+.ring-fg { fill: none; stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset .8s ease; }
+.grade-A { stroke: var(--green); color: var(--green); }
+.grade-B { stroke: var(--cyan); color: var(--cyan); }
+.grade-C { stroke: var(--yellow); color: var(--yellow); }
+.grade-D { stroke: var(--orange); color: var(--orange); }
+.grade-F { stroke: var(--red); color: var(--red); }
+.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+.ring-center strong { font-size: 46px; line-height: 1; letter-spacing: -0.04em; }
+.ring-center small { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.ring-center .grade { font-size: 12px; font-weight: 700; margin-top: 4px; }
+.section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.section-head p { color: var(--muted); margin: 4px 0 0; font-size: 13.5px; }
+.pill { display: inline-flex; align-items: center; white-space: nowrap; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 13px; padding: 15px 16px; display: flex; flex-direction: column; gap: 2px; }
+.kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.kpi-value { font-size: 24px; letter-spacing: -0.02em; font-weight: 700; }
+.kpi-sub { font-size: 12px; color: var(--faint); }
+.split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; align-items: start; margin-bottom: 22px; }
+.subhead { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 22px 0 10px; }
+.split .subhead { margin-top: 0; }
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 170px; gap: 12px; align-items: center; font-size: 13px; }
+.bar-label { font-weight: 600; }
+.bar-track { height: 10px; border-radius: 999px; background: var(--panel-2); overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); min-width: 2px; }
+.bar-fill.os-windows { background: linear-gradient(90deg, #39c5cf, #58a6ff); }
+.bar-fill.os-macos { background: linear-gradient(90deg, #bc8cff, #f0883e); }
+.bar-value { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.note-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 13px; padding: 16px 18px; font-size: 13px; color: var(--muted); }
+.note-box p { margin: 0; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); font-weight: 700; padding: 10px 13px; background: var(--panel-2); border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.strong { font-weight: 600; }
+code { font-family: var(--mono); font-size: .9em; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 5px; }
+.trigger { display: inline-block; font-family: var(--mono); font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); margin: 1px 3px 1px 0; }
+.muted-card { opacity: .92; }
+.hint { color: var(--muted); font-size: 13.5px; margin: 0; }
+.empty-inline { color: var(--muted); font-size: 13.5px; margin: 8px 0; }
+.components { display: grid; gap: 14px; }
+.component { display: grid; grid-template-columns: 190px minmax(0, 1fr) 84px; gap: 16px; align-items: center; }
+.component-name { font-weight: 600; font-size: 14px; }
+.component-detail { color: var(--muted); font-size: 12.5px; }
+.component-score { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.meter { height: 9px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin-top: 5px; border: 1px solid var(--border); }
+.meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.meter-fill.good { background: linear-gradient(90deg, var(--green), #56d364); }
+.meter-fill.warn { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
+.meter-fill.bad { background: linear-gradient(90deg, var(--orange), var(--red)); }
+.finding-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter { padding: 5px 11px; font-size: 12.5px; border-radius: 999px; background: transparent; }
+.filter.active { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: var(--accent); color: var(--accent); }
+.search { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 7px 12px; font: inherit; font-size: 13px; min-width: 220px; }
+.finding-list { display: grid; gap: 12px; }
+.finding { border: 1px solid var(--border); border-left: 3px solid var(--muted); border-radius: 12px; padding: 16px 18px; background: var(--panel-2); }
+.finding.sev-critical { border-left-color: var(--red); }
+.finding.sev-high { border-left-color: var(--orange); }
+.finding.sev-medium { border-left-color: var(--yellow); }
+.finding.sev-low { border-left-color: var(--accent); }
+.finding.sev-info { border-left-color: var(--faint); }
+.finding-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+.finding-head h3 { font-size: 15.5px; letter-spacing: -0.01em; }
+.badge { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.badge-critical { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+.badge-high { color: var(--orange); background: color-mix(in srgb, var(--orange) 12%, transparent); }
+.badge-medium { color: var(--yellow); background: color-mix(in srgb, var(--yellow) 12%, transparent); }
+.badge-low { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.badge-info { color: var(--muted); background: color-mix(in srgb, var(--muted) 12%, transparent); }
+.rule-id { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.finding-loc { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-bottom: 8px; word-break: break-word; }
+.finding-loc .sep { margin: 0 2px; }
+.finding-msg { margin: 0 0 10px; font-size: 13.5px; color: var(--text); }
+.fix { background: color-mix(in srgb, var(--green) 8%, var(--panel)); border: 1px solid color-mix(in srgb, var(--green) 22%, transparent); border-radius: 9px; padding: 9px 12px; font-size: 13px; }
+.fix-label { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--green); margin-bottom: 2px; }
+.fix p { margin: 0; }
+.evidence { margin: 10px 0 0; padding: 9px 12px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 9px; font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.docs-link { display: inline-block; margin-top: 10px; font-size: 12.5px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.docs-link:hover { text-decoration: underline; }
+.empty-state { color: var(--muted); text-align: center; padding: 24px; border: 1px dashed var(--border); border-radius: 12px; }
+.warn-list { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13.5px; display: grid; gap: 6px; }
+.warn-list .err { color: var(--red); }
+.warn-list .warn { color: var(--yellow); }
+footer { border-top: 1px solid var(--border); margin-top: 10px; padding: 22px 0 34px; color: var(--faint); font-size: 12.5px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding: 26px 22px; }
+  .score-ring { width: 140px; height: 140px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: 1fr; }
+  .component { grid-template-columns: 1fr; gap: 6px; }
+  .component-score { text-align: left; }
+  .card { padding: 20px 18px; border-radius: 15px; }
+  .bar-row { grid-template-columns: 64px minmax(0, 1fr); }
+  .bar-value { grid-column: 1 / -1; text-align: left; }
+  .wrap { width: min(100% - 24px, 1180px); }
+}
+@media print {
+  :root { --bg: #fff; --panel: #fff; --panel-2: #f6f8fa; --text: #111; --muted: #444; --faint: #666; --border: #d0d7de; --shadow: none; }
+  body { background: #fff; }
+  .topbar, .finding-tools { display: none; }
+  .card { break-inside: avoid; box-shadow: none; border: 1px solid #d0d7de; }
+  .finding { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="https://github.com/mxuende/runnerledger" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="#1f6feb"/><path d="M9 11h10M9 16h7M9 21h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M19.5 20.5l2.4 2.4 4.1-4.6" stroke="#7ee787" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      RunnerLedger <small>v0.1.0</small>
+    </a>
+    <div class="actions">
+      <button id="themeToggle" type="button">Light mode</button>
+      <button type="button" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero card">
+    <div class="hero-main">
+      <div class="eyebrow">CI HEALTH REPORT</div>
+      <h1>examples/demo-repo</h1>
+      <p class="lede">Static hygiene 56/100. Add runtime data with --runtime for the full score.</p>
+      <div class="chips"><span class="chip"><b>2</b> workflows</span><span class="chip"><b>12</b> rules evaluated</span><span class="chip"><b>20</b> findings</span><span class="chip"><b>1</b> critical</span><span class="chip"><b>10</b> medium</span><span class="chip"><b>9</b> low</span></div>
+    </div>
+    <div class="score-ring" role="img" aria-label="Health score 56 out of 100, grade D">
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <circle class="ring-bg" cx="70" cy="70" r="56"></circle>
+        <circle class="ring-fg grade-D" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="154.82"></circle>
+      </svg>
+      <div class="ring-center"><strong>56</strong><small>/ 100</small><span class="grade grade-D">Grade D · At risk</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <div><h2>Score breakdown</h2><p>Transparent, reproducible heuristics — no black-box AI scoring.</p></div>
+      <span class="pill">static only</span>
+    </div>
+    <div class="components"><div class="component"><div><div class="component-name">Workflow hygiene</div><div class="component-detail">20 static findings; -44.5 points after per-rule caps</div></div><div class="meter"><div class="meter-fill bad" style="width:55.5%"></div></div><div class="component-score">55.5 / 100</div></div></div>
+  </section>
+
+  <section class="card muted-card"><div class="section-head"><div><h2>Runtime</h2><p>No runtime data was collected for this report.</p></div></div><p class="hint">Run <code>runnerledger scan . --runtime owner/repo --format html</code> to add billable minutes, cost estimates and failure-rate signals.</p></section>
+
+  <section class="card" id="findings">
+    <div class="section-head">
+      <div><h2>Findings</h2><p>Prioritized by severity, then by estimated cost impact. Every item includes a concrete fix.</p></div>
+      <span class="pill">20 total</span>
+    </div>
+    <div class="finding-tools"><div class="filters"><button class="filter active" type="button" data-filter="all">All</button><button class="filter" type="button" data-filter="critical">Critical (1)</button><button class="filter" type="button" data-filter="medium">Medium (10)</button><button class="filter" type="button" data-filter="low">Low (9)</button></div><div class="search-wrap"><input id="findingSearch" class="search" type="search" placeholder="Search rule, file, job…" aria-label="Search findings"></div></div><div class="finding-list" id="findingList"><article class="finding sev-critical" data-severity="critical">
+  <div class="finding-head">
+    <span class="badge badge-critical">Critical</span>
+    <span class="rule-id">RL111</span>
+    <h3>pull_request_target executes or checks out PR-controlled code</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/pr-label.yml <span class="sep">›</span> job <code>label</code> <span class="sep">›</span> step 0</div>
+  <p class="finding-msg">pull_request_target workflow checks out or executes code from the pull request head.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Use `pull_request` for PR code, or isolate untrusted work in a separate workflow with read-only permissions and no secrets.</p></div>
+  <pre class="evidence">actions/checkout@v4</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl111" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL101</span>
+    <h3>No concurrency group cancels superseded runs</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml</div>
+  <p class="finding-msg">Workflow has no `concurrency` group, so superseded runs are not cancelled.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Add a top-level `concurrency` group with `cancel-in-progress: true`.</p></div>
+  <pre class="evidence">on: pull_request, push</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl101" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL101</span>
+    <h3>No concurrency group cancels superseded runs</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/pr-label.yml</div>
+  <p class="finding-msg">Workflow has no `concurrency` group, so superseded runs are not cancelled.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Add a top-level `concurrency` group with `cancel-in-progress: true`.</p></div>
+  <pre class="evidence">on: pull_request_target</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl101" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL102</span>
+    <h3>Dependencies are installed without caching</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>build</code> <span class="sep">›</span> step 2</div>
+  <p class="finding-msg">Job &#x27;build&#x27; installs python dependencies without a dependency cache.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Enable `cache:` on the setup action or add `actions/cache` keyed on the lockfile.</p></div>
+  <pre class="evidence">python -m pip install -r requirements.txt</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl102" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL102</span>
+    <h3>Dependencies are installed without caching</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>lint</code> <span class="sep">›</span> step 1</div>
+  <p class="finding-msg">Job &#x27;lint&#x27; installs python dependencies without a dependency cache.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Enable `cache:` on the setup action or add `actions/cache` keyed on the lockfile.</p></div>
+  <pre class="evidence">pip install ruff &amp;&amp; ruff check .</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl102" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL104</span>
+    <h3>Job has no timeout-minutes</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>build</code></div>
+  <p class="finding-msg">Job &#x27;build&#x27; has no `timeout-minutes`; a stuck step can run for hours.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Add `timeout-minutes` sized to the job&#x27;s normal p95 duration plus headroom.</p></div>
+  <pre class="evidence">runs-on: ubuntu-latest</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL104</span>
+    <h3>Job has no timeout-minutes</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>lint</code></div>
+  <p class="finding-msg">Job &#x27;lint&#x27; has no `timeout-minutes`; a stuck step can run for hours.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Add `timeout-minutes` sized to the job&#x27;s normal p95 duration plus headroom.</p></div>
+  <pre class="evidence">runs-on: ubuntu-latest</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL104</span>
+    <h3>Job has no timeout-minutes</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/pr-label.yml <span class="sep">›</span> job <code>label</code></div>
+  <p class="finding-msg">Job &#x27;label&#x27; has no `timeout-minutes`; a stuck step can run for hours.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Add `timeout-minutes` sized to the job&#x27;s normal p95 duration plus headroom.</p></div>
+  <pre class="evidence">runs-on: ubuntu-latest</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL106</span>
+    <h3>Large build matrix</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>build</code></div>
+  <p class="finding-msg">Job &#x27;build&#x27; expands to as many as 16 matrix jobs.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Move the full matrix to a scheduled workflow or trim OS/runtime combinations on pull requests.</p></div>
+  <pre class="evidence">estimated matrix size: 16</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl106" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL110</span>
+    <h3>Workflow permissions are not explicit</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>build</code></div>
+  <p class="finding-msg">Workflow does not declare explicit `permissions`; the token may have broader access than needed.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Add top-level `permissions: contents: read` and grant write scopes only to the jobs that need them.</p></div>
+  <pre class="evidence">permissions: &lt;unset&gt;</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl110" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-medium" data-severity="medium">
+  <div class="finding-head">
+    <span class="badge badge-medium">Medium</span>
+    <span class="rule-id">RL110</span>
+    <h3>Workflow permissions are not explicit</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/pr-label.yml <span class="sep">›</span> job <code>label</code></div>
+  <p class="finding-msg">Workflow does not declare explicit `permissions`; the token may have broader access than needed.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Add top-level `permissions: contents: read` and grant write scopes only to the jobs that need them.</p></div>
+  <pre class="evidence">permissions: &lt;unset&gt;</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl110" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL103</span>
+    <h3>push and pull_request triggers duplicate CI runs</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml</div>
+  <p class="finding-msg">Workflow runs on both `push` and `pull_request`, which often duplicates CI for branch PRs.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Restrict `push` to the default branch (for example `branches: [main]`) or remove one trigger.</p></div>
+  <pre class="evidence">on: push, pull_request</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl103" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL105</span>
+    <h3>Action reference is not pinned to a commit SHA</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>build</code> <span class="sep">›</span> step 0</div>
+  <p class="finding-msg">Action &#x27;actions/checkout@v4&#x27; uses a mutable ref instead of a full commit SHA.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Pin to a 40-character commit SHA (Dependabot can keep the pin updated).</p></div>
+  <pre class="evidence">actions/checkout@v4</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL105</span>
+    <h3>Action reference is not pinned to a commit SHA</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>build</code> <span class="sep">›</span> step 1</div>
+  <p class="finding-msg">Action &#x27;actions/setup-python@v5&#x27; uses a mutable ref instead of a full commit SHA.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Pin to a 40-character commit SHA (Dependabot can keep the pin updated).</p></div>
+  <pre class="evidence">actions/setup-python@v5</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL105</span>
+    <h3>Action reference is not pinned to a commit SHA</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>build</code> <span class="sep">›</span> step 4</div>
+  <p class="finding-msg">Action &#x27;actions/upload-artifact@v4&#x27; uses a mutable ref instead of a full commit SHA.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Pin to a 40-character commit SHA (Dependabot can keep the pin updated).</p></div>
+  <pre class="evidence">actions/upload-artifact@v4</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL105</span>
+    <h3>Action reference is not pinned to a commit SHA</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>lint</code> <span class="sep">›</span> step 0</div>
+  <p class="finding-msg">Action &#x27;actions/checkout@v4&#x27; uses a mutable ref instead of a full commit SHA.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Pin to a 40-character commit SHA (Dependabot can keep the pin updated).</p></div>
+  <pre class="evidence">actions/checkout@v4</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL105</span>
+    <h3>Action reference is not pinned to a commit SHA</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>lint</code> <span class="sep">›</span> step 2</div>
+  <p class="finding-msg">Action &#x27;actions/cache@v4&#x27; uses a mutable ref instead of a full commit SHA.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Pin to a 40-character commit SHA (Dependabot can keep the pin updated).</p></div>
+  <pre class="evidence">actions/cache@v4</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL105</span>
+    <h3>Action reference is not pinned to a commit SHA</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/pr-label.yml <span class="sep">›</span> job <code>label</code> <span class="sep">›</span> step 0</div>
+  <p class="finding-msg">Action &#x27;actions/checkout@v4&#x27; uses a mutable ref instead of a full commit SHA.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Pin to a 40-character commit SHA (Dependabot can keep the pin updated).</p></div>
+  <pre class="evidence">actions/checkout@v4</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL108</span>
+    <h3>Cache key is not tied to a lockfile</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>lint</code> <span class="sep">›</span> step 2</div>
+  <p class="finding-msg">Cache key &#x27;ruff-cache&#x27; in job &#x27;lint&#x27; is not tied to a lockfile hash.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Include `hashFiles()` in the key so dependency changes invalidate the cache.</p></div>
+  <pre class="evidence">ruff-cache</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl108" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article>
+<article class="finding sev-low" data-severity="low">
+  <div class="finding-head">
+    <span class="badge badge-low">Low</span>
+    <span class="rule-id">RL109</span>
+    <h3>Artifact retention is unbounded</h3>
+  </div>
+  <div class="finding-loc">.github/workflows/ci.yml <span class="sep">›</span> job <code>build</code> <span class="sep">›</span> step 4</div>
+  <p class="finding-msg">Artifact upload in job &#x27;build&#x27; does not set `retention-days`.</p>
+  <div class="fix"><span class="fix-label">Suggested fix</span><p>Set `retention-days: 7` (or the shortest period that supports debugging).</p></div>
+  <pre class="evidence">actions/upload-artifact@v4</pre>
+  <a class="docs-link" href="https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl109" target="_blank" rel="noopener">Rule documentation <span aria-hidden="true">→</span></a>
+</article></div><p class="empty-state" id="emptyState" hidden>No findings match the current filter.</p><p class="hint" id="visibleCount" style="margin-top:12px">20 of 20 shown</p>
+  </section>
+
+  
+<section class="card">
+  <div class="section-head"><div><h2>Workflows</h2><p>Parsed statically with PyYAML — no workflow code is executed.</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Path</th><th>Triggers</th><th>Jobs</th><th>Concurrency</th><th>Permissions</th></tr></thead><tbody><tr><td class="strong">Demo CI</td><td><code>.github/workflows/ci.yml</code></td><td><span class="trigger">pull_request</span><span class="trigger">push</span></td><td class="num">2</td><td>—</td><td>default</td></tr><tr><td class="strong">PR labeler</td><td><code>.github/workflows/pr-label.yml</code></td><td><span class="trigger">pull_request_target</span></td><td class="num">1</td><td>—</td><td>default</td></tr></tbody></table></div>
+</section>
+
+  
+</main>
+<footer>
+  <div class="wrap">
+    <span>Generated 2026-12-21T07:46:32Z · RunnerLedger v0.1.0 · read-only analysis</span>
+    <span>Costs are estimates using standard GitHub-hosted runner rates; configure <code>[rates]</code> in <code>.runnerledger.toml</code>.</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (toggle) toggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  try {
+    var saved = window.localStorage.getItem('runnerledger-theme');
+    if (saved === 'light' || saved === 'dark') applyTheme(saved);
+  } catch (e) {}
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { window.localStorage.setItem('runnerledger-theme', next); } catch (e) {}
+    });
+  }
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.finding'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var search = document.getElementById('findingSearch');
+  var empty = document.getElementById('emptyState');
+  var count = document.getElementById('visibleCount');
+  var active = 'all';
+  function applyFilters() {
+    var q = (search && search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var matchSeverity = active === 'all' || card.getAttribute('data-severity') === active;
+      var matchText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = matchSeverity && matchText;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (count) count.textContent = visible + ' of ' + cards.length + ' shown';
+    if (empty) empty.hidden = visible !== 0 || cards.length === 0;
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      active = button.getAttribute('data-filter') || 'all';
+      buttons.forEach(function (b) { b.classList.toggle('active', b === button); });
+      applyFilters();
+    });
+  });
+  if (search) search.addEventListener('input', applyFilters);
+})();
+</script>
+</body>
+</html>

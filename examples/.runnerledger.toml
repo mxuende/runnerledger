@@ -1,0 +1,15 @@
+[scan]
+days = 30
+max_runs = 100
+max_workers = 4
+ignore_workflows = []
+ignore_rules = []
+cache_dir = ".runnerledger/cache"
+
+[rates]
+linux = 0.008
+windows = 0.016
+macos = 0.08
+
+[thresholds]
+min_score = 70

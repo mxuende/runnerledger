@@ -1,0 +1,157 @@
+RunnerLedger v0.1.0  ·  CI health report
+Repository  examples/demo-repo
+Generated   2026-12-21T07:46:32Z
+────────────────────────────────────────────────────────────────
+  HEALTH SCORE    56 / 100   Grade D · At risk
+  ███████████░░░░░░░░░
+  Static hygiene 56/100. Add runtime data with --runtime for the full score.
+  Workflow hygiene    55.5/100  20 static findings; -44.5 points after per-rule caps
+
+  Workflows 2   Findings 20   Rules 12
+  Severity  1 critical · 10 medium · 9 low
+────────────────────────────────────────────────────────────────
+FINDINGS · 20 total
+  [CRITICAL] RL111 · pull_request_target executes or checks out PR-controlled code
+    .github/workflows/pr-label.yml · job label · step 0
+    pull_request_target workflow checks out or executes code from the pull request head.
+    Fix: Use `pull_request` for PR code, or isolate untrusted work in a separate workflow with read-only permissions and no secrets.
+    Evidence: actions/checkout@v4
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl111
+
+  [MEDIUM] RL101 · No concurrency group cancels superseded runs
+    .github/workflows/ci.yml
+    Workflow has no `concurrency` group, so superseded runs are not cancelled.
+    Fix: Add a top-level `concurrency` group with `cancel-in-progress: true`.
+    Evidence: on: pull_request, push
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl101
+
+  [MEDIUM] RL101 · No concurrency group cancels superseded runs
+    .github/workflows/pr-label.yml
+    Workflow has no `concurrency` group, so superseded runs are not cancelled.
+    Fix: Add a top-level `concurrency` group with `cancel-in-progress: true`.
+    Evidence: on: pull_request_target
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl101
+
+  [MEDIUM] RL102 · Dependencies are installed without caching
+    .github/workflows/ci.yml · job build · step 2
+    Job 'build' installs python dependencies without a dependency cache.
+    Fix: Enable `cache:` on the setup action or add `actions/cache` keyed on the lockfile.
+    Evidence: python -m pip install -r requirements.txt
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl102
+
+  [MEDIUM] RL102 · Dependencies are installed without caching
+    .github/workflows/ci.yml · job lint · step 1
+    Job 'lint' installs python dependencies without a dependency cache.
+    Fix: Enable `cache:` on the setup action or add `actions/cache` keyed on the lockfile.
+    Evidence: pip install ruff && ruff check .
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl102
+
+  [MEDIUM] RL104 · Job has no timeout-minutes
+    .github/workflows/ci.yml · job build
+    Job 'build' has no `timeout-minutes`; a stuck step can run for hours.
+    Fix: Add `timeout-minutes` sized to the job's normal p95 duration plus headroom.
+    Evidence: runs-on: ubuntu-latest
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104
+
+  [MEDIUM] RL104 · Job has no timeout-minutes
+    .github/workflows/ci.yml · job lint
+    Job 'lint' has no `timeout-minutes`; a stuck step can run for hours.
+    Fix: Add `timeout-minutes` sized to the job's normal p95 duration plus headroom.
+    Evidence: runs-on: ubuntu-latest
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104
+
+  [MEDIUM] RL104 · Job has no timeout-minutes
+    .github/workflows/pr-label.yml · job label
+    Job 'label' has no `timeout-minutes`; a stuck step can run for hours.
+    Fix: Add `timeout-minutes` sized to the job's normal p95 duration plus headroom.
+    Evidence: runs-on: ubuntu-latest
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl104
+
+  [MEDIUM] RL106 · Large build matrix
+    .github/workflows/ci.yml · job build
+    Job 'build' expands to as many as 16 matrix jobs.
+    Fix: Move the full matrix to a scheduled workflow or trim OS/runtime combinations on pull requests.
+    Evidence: estimated matrix size: 16
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl106
+
+  [MEDIUM] RL110 · Workflow permissions are not explicit
+    .github/workflows/ci.yml · job build
+    Workflow does not declare explicit `permissions`; the token may have broader access than needed.
+    Fix: Add top-level `permissions: contents: read` and grant write scopes only to the jobs that need them.
+    Evidence: permissions: <unset>
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl110
+
+  [MEDIUM] RL110 · Workflow permissions are not explicit
+    .github/workflows/pr-label.yml · job label
+    Workflow does not declare explicit `permissions`; the token may have broader access than needed.
+    Fix: Add top-level `permissions: contents: read` and grant write scopes only to the jobs that need them.
+    Evidence: permissions: <unset>
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl110
+
+  [LOW] RL103 · push and pull_request triggers duplicate CI runs
+    .github/workflows/ci.yml
+    Workflow runs on both `push` and `pull_request`, which often duplicates CI for branch PRs.
+    Fix: Restrict `push` to the default branch (for example `branches: [main]`) or remove one trigger.
+    Evidence: on: push, pull_request
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl103
+
+  [LOW] RL105 · Action reference is not pinned to a commit SHA
+    .github/workflows/ci.yml · job build · step 0
+    Action 'actions/checkout@v4' uses a mutable ref instead of a full commit SHA.
+    Fix: Pin to a 40-character commit SHA (Dependabot can keep the pin updated).
+    Evidence: actions/checkout@v4
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105
+
+  [LOW] RL105 · Action reference is not pinned to a commit SHA
+    .github/workflows/ci.yml · job build · step 1
+    Action 'actions/setup-python@v5' uses a mutable ref instead of a full commit SHA.
+    Fix: Pin to a 40-character commit SHA (Dependabot can keep the pin updated).
+    Evidence: actions/setup-python@v5
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105
+
+  [LOW] RL105 · Action reference is not pinned to a commit SHA
+    .github/workflows/ci.yml · job build · step 4
+    Action 'actions/upload-artifact@v4' uses a mutable ref instead of a full commit SHA.
+    Fix: Pin to a 40-character commit SHA (Dependabot can keep the pin updated).
+    Evidence: actions/upload-artifact@v4
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105
+
+  [LOW] RL105 · Action reference is not pinned to a commit SHA
+    .github/workflows/ci.yml · job lint · step 0
+    Action 'actions/checkout@v4' uses a mutable ref instead of a full commit SHA.
+    Fix: Pin to a 40-character commit SHA (Dependabot can keep the pin updated).
+    Evidence: actions/checkout@v4
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105
+
+  [LOW] RL105 · Action reference is not pinned to a commit SHA
+    .github/workflows/ci.yml · job lint · step 2
+    Action 'actions/cache@v4' uses a mutable ref instead of a full commit SHA.
+    Fix: Pin to a 40-character commit SHA (Dependabot can keep the pin updated).
+    Evidence: actions/cache@v4
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105
+
+  [LOW] RL105 · Action reference is not pinned to a commit SHA
+    .github/workflows/pr-label.yml · job label · step 0
+    Action 'actions/checkout@v4' uses a mutable ref instead of a full commit SHA.
+    Fix: Pin to a 40-character commit SHA (Dependabot can keep the pin updated).
+    Evidence: actions/checkout@v4
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl105
+
+  [LOW] RL108 · Cache key is not tied to a lockfile
+    .github/workflows/ci.yml · job lint · step 2
+    Cache key 'ruff-cache' in job 'lint' is not tied to a lockfile hash.
+    Fix: Include `hashFiles()` in the key so dependency changes invalidate the cache.
+    Evidence: ruff-cache
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl108
+
+  [LOW] RL109 · Artifact retention is unbounded
+    .github/workflows/ci.yml · job build · step 4
+    Artifact upload in job 'build' does not set `retention-days`.
+    Fix: Set `retention-days: 7` (or the shortest period that supports debugging).
+    Evidence: actions/upload-artifact@v4
+    Docs: https://github.com/mxuende/runnerledger/blob/main/docs/rules.md#rl109
+
+
+Runtime not analyzed. Add --runtime owner/repo for billable minutes, cost and failure signals.
+────────────────────────────────────────────────────────────────
+Estimates use standard GitHub-hosted runner rates (configurable in .runnerledger.toml).
